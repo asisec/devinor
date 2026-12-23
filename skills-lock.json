@@ -1,11 +1,51 @@
 {
   "skills": {
+    "easyeda-api": {
+      "commit": "0a4d671b3df9bcb5c305d32cca30452854be6697",
+      "computedHash": "1e59c14280d771e2c8ca454a7a0c3cc545666680e1ad6843714d451d4601de7a",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "easyeda/easyeda-api-skill",
+      "sourceType": "github"
+    },
+    "easyeda-schematic-review": {
+      "commit": "e025efc9dae1bd7018b4184426a0ee234ba2f811",
+      "computedHash": "7415ce60055e8c4aa91eaec97129c048aa9d83b583c0eee133fa5b89106ace28",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "easyeda/easyeda-schematic-review-skill",
+      "sourceType": "github"
+    },
+    "embedded-systems": {
+      "commit": "2a775921812cc1621a104c29adc2a72d0d243b9d",
+      "computedHash": "0809ea4d16922c3f2db7759316badb0eb659cf587fe21d9ea0e717daaf701fe2",
+      "installMode": "copy",
+      "skillPath": "plugin/skills/embedded-systems/SKILL.md",
+      "source": "jeffallan/claude-skills",
+      "sourceType": "github"
+    },
     "find-skills": {
       "commit": "cf40f6eb937e8ec9212250622e95d59b276f6802",
       "computedHash": "049631f8f56e3cab50f24a50e0f05aaa2ba8f0181e68e15b4566dad0e5c03883",
       "installMode": "copy",
       "skillPath": "skills/find-skills/SKILL.md",
       "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
+    "jlcpcb": {
+      "commit": "84dd153ff6bb4f9489d8d2d1876bdc94b338bda1",
+      "computedHash": "a03f514c00b6b40d288ad62e7c73e69b40664df0c94398ab1d7816f9af341981",
+      "installMode": "copy",
+      "skillPath": "skills/jlcpcb/SKILL.md",
+      "source": "aklofas/kicad-happy",
+      "sourceType": "github"
+    },
+    "planning-with-files": {
+      "commit": "82adfce16fc17cafae3b4c1d6999208fe8645a7c",
+      "computedHash": "7a63bd647b9eae3512666e23736b6aa5dd46b98774c3c0c2fd73e9c621083fdf",
+      "installMode": "copy",
+      "skillPath": "skills/planning-with-files/SKILL.md",
+      "source": "othmanadi/planning-with-files",
       "sourceType": "github"
     }
   },
