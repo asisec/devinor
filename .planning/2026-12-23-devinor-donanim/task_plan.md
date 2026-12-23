@@ -4,7 +4,7 @@
 48/60/72 V elektrikli kasalı motosikletler için dış ortama dayanıklı, JLCPCB'de üretilebilir PCBA. Mimari: `docs/mimari.md`.
 
 ## Next Step
-Kullanıcıdan mimari onayını ve EasyEDA Pro MCP kurulum onayını al.
+Kullanıcının Windows bilgisayarında yerel oturum aç, köprü eklentisini kur ve `easyeda_bridge_status` ile bağlantıyı doğrula.
 
 ## Current Phase
 Phase 2
@@ -18,7 +18,8 @@ Phase 2
 - **Status:** complete
 
 ### Phase 2: Onay ve MCP bağlantısı
-- [ ] Mimari kullanıcı tarafından onaylandı
+- [x] Mimari kullanıcı tarafından onaylandı
+- [x] `.mcp.json` eklendi
 - [ ] MCP kullanıcı bilgisayarında çalışıyor
 - **Status:** in_progress
 
@@ -45,6 +46,8 @@ Phase 2
 | Decision | Rationale |
 |----------|-----------|
 | Tüm mimari kararlar `docs/mimari.md` içinde | Tek kaynak, tekrar yok |
+| 112 araması bu sürümde devre dışı (otomatik ve düğme) | Kullanıcı kararı |
+| Commit mesajları İngilizce; Claude yazar veya ortak yazar olarak eklenmez | Kullanıcı kararı |
 
 ## Errors Encountered
 | Error | Resolution |

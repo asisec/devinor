@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "easyeda": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "easyeda-mcp-pro@1.30.3"],
+      "env": {
+        "TOOL_PROFILE": "pro"
+      }
+    }
+  }
+}

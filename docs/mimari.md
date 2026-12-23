@@ -1,11 +1,11 @@
 # Elektrikli kasalı motosiklet kontrol ünitesi: donanım mimarisi
 
-Sürüm: taslak 1 (23 Aralık 2026). Durum: **onay bekliyor**, şema çizimi başlamadı.
+Sürüm: 1 (23 Aralık 2026). Durum: **onaylandı**, şema çizimi başlamadı.
 Kapsam: yalnızca 48 / 60 / 72 V akülü elektrikli kasalı motosikletler.
 
 ## Varsayımlar
 
-Bunlar söylenmedi, ben kabul ettim. Yanlış olan varsa tasarım değişir.
+Bunlar ayrıca belirtilmedi, kabul edildi. Yanlış olan varsa tasarım değişir.
 
 | Konu | Kabul |
 |---|---|
@@ -69,7 +69,7 @@ Elenenler: **LTC7801** (140 V, teknik olarak daha iyi; 10 adet, ~18 $), **LM5169
 3. **Geri görüş:** Hazır AHD kamera doğrudan su geçirmez ekrana gider; kart yalnızca geri vites sinyaliyle beslemeyi açar.
    Görüntü işlemciye bağlı değildir, gecikme ve açılış süresi yoktur.
 4. **Devrilme:** Açı + darbe + hareketsizlik birlikte aranır → sesli soru ve 30 sn geri sayım → iptal edilmezse yakınlara
-   SMS + konum + sesli arama. 112 için aşağıdaki "Yasal" bölümüne bakın.
+   SMS + konum + sesli arama. SOS düğmesi de yalnızca yakınları arar. **112 bu sürümde devre dışıdır.**
 5. **Hayvan kovucu:** 18–25 kHz taramalı ultrasonik + 2–8 kHz duyulabilir ses + çakar ışık; düğmeyle, süre sınırlı.
    Yalnızca tek frekanslı ultrasona güvenilmedi: literatürde sonuçlar tutarsız ve hayvanlar alışıyor. "Kesin kovar" vaadi verilmemeli.
 6. **Alarm:** Sarsıntı veya hareket → kamera açılır → insan algılanırsa siren, kayıt ve telefona görüntü. 2 USB kamera girişi.
@@ -116,8 +116,8 @@ bu sırada ünite yedek pilden çalışır. Bu blok ilk doğrulanacak devredir.
 
 ## Yasal (hukuki doğrulama gerekir)
 
-- **112:** Kişisel bir cihazın 112'yi kendiliğinden aramasına izin veren veya yasaklayan açık bir kural bulamadım.
-  Varsayılan: yakınlar otomatik, **112 sürücünün tek düğmesiyle**. Otomatik 112 donanımda hazır, kapalı gelir.
+- **112:** Bu sürümde yok; ne otomatik ne düğmeyle aranır. Aynı LTE modülü yeterli olduğu için ileride donanım değişmeden
+  eklenebilir. Kişisel bir cihazın 112'yi kendiliğinden aramasına dair açık bir kural bulunamadı; eklenmeden önce hukuki görüş gerekir.
 - **SIM / IMEI:** Turkcell duyurusuna göre bazı M2M cihaz türlerinde birebir IMEI–SIM eşleştirmesi 1 Nisan 2026'da başladı. Operatörle netleştirilmeli.
 - **KVKK:** Parmak izi verisi yalnızca sensörde kalır, buluta gitmez. Kamera için aydınlatma metni gerekir.
 - **Belgelendirme:** CE/RED, araç EMC (ECE R10) ve radyo ekipmanı siber güvenlik şartları (EN 18031) incelenmeli.
