@@ -1,0 +1,123 @@
+{
+  "name": "devinor-handlebar-board",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-24 18:27:45",
+  "updated_at": "2026-12-24 18:27:45",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "Electric cargo motorcycle control unit, handlebar board",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "87664e0c28b6f4d2",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "65970fb1a0714405": {
+        "uuid": "65970fb1a0714405",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "377bc40d6b45e6a9": {
+        "uuid": "377bc40d6b45e6a9",
+        "name": "Schematic1",
+        "board": "65970fb1a0714405",
+        "source": "",
+        "version": "1798127286725",
+        "updateTime": 1798127286725
+      }
+    },
+    "sheets": {
+      "8f9e2464a176b7e5": {
+        "uuid": "8f9e2464a176b7e5",
+        "title": "H1",
+        "schematic_uuid": "377bc40d6b45e6a9",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798127285755",
+        "updateTime": 1798127285755
+      },
+      "be7487a84c3fbbf1": {
+        "uuid": "be7487a84c3fbbf1",
+        "title": "H2",
+        "schematic_uuid": "377bc40d6b45e6a9",
+        "zIndex": 2,
+        "source": "",
+        "version": "1798127286725",
+        "updateTime": 1798127286725
+      },
+      "6160b7b47fb4df38": {
+        "uuid": "6160b7b47fb4df38",
+        "title": "H3",
+        "schematic_uuid": "377bc40d6b45e6a9",
+        "zIndex": 3,
+        "source": "",
+        "version": "1798127284644",
+        "updateTime": 1798127284644
+      },
+      "3bc47016ca7513f9": {
+        "uuid": "3bc47016ca7513f9",
+        "title": "H4",
+        "schematic_uuid": "377bc40d6b45e6a9",
+        "zIndex": 4,
+        "source": "",
+        "version": "1798127184647",
+        "updateTime": 1798127184647
+      }
+    },
+    "pcbs": {
+      "433bcf8e20fdf641": {
+        "uuid": "433bcf8e20fdf641",
+        "title": "PCB1",
+        "board": "65970fb1a0714405",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798126100577",
+        "updateTime": 1798126100577
+      }
+    },
+    "panels": {
+      "17a2f29450c89758": {
+        "uuid": "17a2f29450c89758",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "87664e0c28b6f4d2",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}

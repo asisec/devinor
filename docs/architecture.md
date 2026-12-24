@@ -1,6 +1,6 @@
 # Electric cargo motorcycle control unit: hardware architecture
 
-Version: 1 (23 December 2026). Status: **approved**; the main board schematic is drawn, the handlebar board is not started.
+Version: 1 (23 December 2026). Status: **approved**; the schematics of the main board and the handlebar board are drawn.
 Scope: electric cargo motorcycles with 48 / 60 / 72 V batteries only.
 
 ## Assumptions
@@ -20,8 +20,9 @@ These were not specified separately; they were assumed. If any of them is wrong,
 Two PCBs and ready-made waterproof external units:
 
 - **Main board:** 6 layers, about 160 × 110 mm. Power, processors, LTE, audio. In an aluminium IP67 enclosure; plastic on the antenna side.
-- **Handlebar board:** 4 layers, small. Fingerprint, NFC, keypad, SOS/cancel button, motion sensor, warning LED.
-- **External units:** 4 load cells, rear-view camera + display, alarm camera, horn speaker, ultrasonic speaker, microphone, antennas.
+- **Handlebar board:** 4 layers, small. ESP32-C6 controller with Bluetooth, fingerprint, NFC, keypad, small display, SOS/cancel button, motion sensor, warning LED.
+  It is connected to the main board with one 6-wire cable (supply, CAN, SOS). The SOS button has its own wire, so it works even if this board is off or faulty.
+- **External units:** 3x4 membrane keypad and 128x64 display on the handlebar, 4 load cells, rear-view camera + display, alarm camera, horn speaker, ultrasonic speaker, microphone, antennas.
 
 A single main board was chosen because board-to-board connectors are the most common point of failure under vibration.
 
@@ -55,7 +56,7 @@ Stock was read through jlcsearch on 23 December 2026; it must be refreshed befor
 | LTE supply | TPS63020 | 19623 | Works over the full LTO voltage range |
 | Audio | TAS5825P | 2786 | Enough power to drive the horn speaker |
 | NFC | PN7160 | 1457 | Low-power card detection |
-| Bluetooth | ESP32-C6-MINI-1 | 2096 | Unlocking by phone |
+| Bluetooth and handlebar controller | ESP32-C6-MINI-1 | 2096 | Unlocking by phone; also runs the handlebar board |
 
 Rejected: **LTC7801** (140 V, technically better; 10 pcs, ~$18), **LM5169** (120 V; 6 pcs),
 **ESP32-P4** and **AHD camera decoder chips** (not found in the JLC search).
@@ -130,6 +131,8 @@ To be closed before the PCB layout starts:
 - [ ] Core1106 / RV1106 operating temperature range (no document found)
 - [ ] VoLTE voice calls with the A7672E-FASE on Turkish operators
 - [ ] IP67 fingerprint module: the common R503 is only IP65
+- [ ] Membrane keypad and display models: pin order, operating temperature, readability in sunlight
+- [ ] NFC antenna: the matching values are calculated start values and must be tuned on the real board in its housing
 - [ ] Motor controller wiring diagrams of the target vehicles; wire colours and signal levels vary by brand
 - [ ] LTO cell datasheet and a supplier for series production
 

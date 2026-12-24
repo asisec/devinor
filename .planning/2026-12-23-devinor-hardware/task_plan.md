@@ -4,7 +4,7 @@
 A PCBA for 48/60/72 V electric cargo motorcycles that withstands outdoor use and can be manufactured at JLCPCB. Architecture: `docs/architecture.md`.
 
 ## Next Step
-Phase 3: Handlebar board schematic. Decision before starting: will Bluetooth (ESP32-C6) be the controller of the handlebar board? (`findings.md`)
+Phase 3: Retest the 5 V power margin with the handlebar currents (`findings.md`); the LTE current is still needed.
 
 ## Current Phase
 Phase 3
@@ -31,7 +31,7 @@ Phase 3
 - [x] LTE, GNSS, camera module, audio (pages P11–P15; the 23 lines on P6 connected)
 - [x] P11–P15 tested in simulation, the 3 design faults found were fixed; P1–P10 repeated with the new netlist
 - [ ] Retest the 5 V power margin once the LTE and handlebar currents are known
-- [ ] Handlebar board
+- [x] Handlebar board (EasyEDA project `devinor-handlebar-board`, pages H1–H4)
 - [ ] ERC and easyeda-schematic-review clean
 - **Status:** in_progress
 
@@ -40,6 +40,7 @@ Phase 3
 - [x] U27 (Luckfox Core1106) footprint drawn; ERC 0 records
 - [ ] Leave a 24×24 mm opening (slot) under U27; the module has 1.3 mm tall parts on its underside
 - [ ] Check the solder paste layer: many library footprints have a paste expansion of -3937 (may be without paste)
+- [ ] Handlebar board: draw the NFC coil (`ANT1`, about 40 × 40 mm, 4 turns, about 1.0 µH) and keep copper away from the ESP32-C6 antenna
 - [ ] Placement, routing, DRC clean
 - **Status:** pending
 
@@ -54,6 +55,8 @@ Phase 3
 | All architecture decisions are in `docs/architecture.md` | Single source, no repetition |
 | The MCP server runs in Docker, EasyEDA Pro on Windows | User decision |
 | 112 calls are disabled in this version (automatic and button) | User decision |
+| Bluetooth (ESP32-C6) is on the handlebar board and controls that board | User decision |
+| Ready-made waterproof 3x4 membrane keypad; small display on the handlebar | User decision |
 | Commit messages in English; Claude is not added as author or co-author | User decision |
 | Code, comments and all file names in English; comments only where needed | User decision |
 | Documents, the simulation report and the schematic texts in English | User decision |

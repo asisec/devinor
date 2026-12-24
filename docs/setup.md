@@ -16,9 +16,9 @@ EasyEDA Pro runs on Windows. The MCP server is in a Docker container; Node.js do
 
 From then on the container starts by itself together with Docker Desktop.
 
-## Main board schematic
+## Schematics
 
-A copy of the EasyEDA project is in `hardware/devinor-main-board`. To open it, copy the folder into the `projects` folder of EasyEDA Pro and open `devinor-main-board.eprj3`.
+Copies of the EasyEDA projects are in `hardware/devinor-main-board` and `hardware/devinor-handlebar-board`. To open one, copy its folder into the `projects` folder of EasyEDA Pro and open the `.eprj3` file in it.
 
 ## Every session
 
