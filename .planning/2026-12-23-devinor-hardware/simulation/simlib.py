@@ -1,4 +1,4 @@
-"""EasyEDA netlistinden (nl.out) SPICE devresi kurar, ngspice konteynerinde paralel çalıştırır, ölçer."""
+"""Build SPICE circuits from the EasyEDA netlist (nl.out), run them in the ngspice container and measure them."""
 import json,re,subprocess,os,shutil,numpy as np
 N=json.loads(json.load(open('nl.out',encoding='utf-8'))['value'])['components']
 def val(s):
@@ -31,7 +31,7 @@ MODELS=r"""
 .model DSS34 D (is=5e-6 n=1.05 rs=0.04 cjo=250p bv=40)
 .model DSR D (is=1e-9 n=0.05 rs=1m)
 .model SWI SW (vt=0.5 vh=0.1 ron=1 roff=100meg)
-* ATL431LI: K REF A. 2.5 V, en cok 15 mA, ~3 us ic gecikme
+* ATL431LI: 15 mA max, ~3 us internal delay
 .subckt ATL431 k ref a params: vr=2.5
 Ge 0 x ref a 1
 Vx x0 0 {vr}
@@ -41,7 +41,7 @@ Cf y 0 3n
 Bk k a I = max(0,min(15m,0.4*(v(y)-v(x0))))*max(0,tanh((v(k,a)-0.9)/0.5)) + max(0,v(k,a))*1e-9
 Ir ref a 30n
 .ends
-* iki bobinli kilitleme rölesi: 1+ 5- (aç/set), 10+ 6- (kilitle/reset); 3-4,8-7 set; 3-2,8-9 reset
+* Dual-coil latching relay: set coil 1+ 5-, reset coil 10+ 6-; contacts 3-4 and 8-7 when set, 3-2 and 8-9 when reset
 .subckt TQ2SA p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 params: st0=0
 Rs1 p1 a1 178
 Ls1 a1 p5 80m
@@ -66,7 +66,7 @@ S3 p3 p2 ns 0 CNT
 S4 p8 p9 ns 0 CNT
 .model CNT SW (vt=0.7 vh=0.1 ron=0.05 roff=1g)
 .ends
-* LM5164: sabit açık-süreli düşürücü (veri sayfası: 1,2 V, 1,5/1,4 V EN, 3 ms, 1,5/1,2 A, 0,725/0,33 ohm, tON=RON/(2,5*VIN))
+* LM5164 constant on-time buck: FB 1.2 V, EN 1.5/1.4 V, soft start 3 ms, limits 1.5/1.2 A, 0.725/0.33 ohm, tON=RON/(2.5*VIN)
 .subckt LM5164 vin en ron fb pg bst sw params: vr=1.2
 Vron ron 0 1
 Ben enx 0 V = (v(en) > (v(e)>0.5 ? 1.4 : 1.5)) && (v(vin) > 5.7) ? 1 : 0
@@ -99,7 +99,7 @@ Spg pg 0 npg 0 PGS
 .model PGS SW (vt=0.5 vh=0.1 ron=30 roff=100meg)
 Iq vin 0 12u
 .ends
-* LM5146: gerilim kipli denetleyici (0,8 V; GBW 6,5 MHz; rampa VIN/15; 10 uA SS; ILIM 200 uA; EN 1,2 V; VCC 7,5 V)
+* LM5146 voltage-mode controller: FB 0.8 V, GBW 6.5 MHz, ramp VIN/15, SS 10 uA, ILIM 200 uA, EN 1.2 V, VCC 7.5 V
 .subckt LM5146 en ss comp fb ilim pg lo vcc bst ho sw vin params: T=5u vr=0.8 e0=0
 Bvcc vin vcc I = v(vcc)<7.5 && v(en)>0.4 ? min(50m,0.3*(7.5-v(vcc))) : 0
 Ben enx 0 V = v(en)>1.2 && v(vcc)>(v(e)>0.5 ? 4.67 : 4.93) ? 1 : 0
@@ -148,8 +148,8 @@ Spg pg 0 npg 0 PGS2
 .model PGS2 SW (vt=0.5 vh=0.1 ron=50 roff=100meg)
 Iq vin 0 2m
 .ends
-* --- ortalama modeller (sistem testleri) ---
-* düşürücü: vin en out ; hedef v0, akım sınırı il, yumuşak başlatma tss
+* The models below are averaged, for system tests
+* Buck: target v0, current limit il, soft start tss
 .subckt BUCKAVG vin en out params: v0=5 il=1.4 tss=3m ven=1.5 veh=0.1 eta=0.85 vmin=6 rl=30m
 Ben ex 0 V = v(en)>(v(e)>0.5 ? {ven}-{veh} : {ven}) && v(vin)>{vmin} ? 1 : 0
 Re ex e 1k
@@ -162,7 +162,7 @@ Cio io 0 10n
 Bo 0 out I = v(io)
 Bi vin 0 I = v(io)*v(out)/({eta}*max(5,v(vin)))
 .ends
-* TPS63020 düşürücü-yükseltici: vin en fb out
+* TPS63020 buck-boost
 .subckt BBAVG vin en fb out pg
 Ben ex 0 V = v(en)>(v(e)>0.5 ? 0.5 : 1.1) && v(vin)>(v(e)>0.5 ? 1.5 : 1.8) ? 1 : 0
 Re ex e 1k
@@ -183,7 +183,7 @@ Bn pn 0 V = 1-v(pq)
 Spg pg 0 pn 0 PGSB
 .model PGSB SW (vt=0.5 vh=0.1 ron=100 roff=1g)
 .ends
-* TPS2121: in1 in2 cp2 pr1 out st
+* TPS2121 power mux
 .subckt MUXAVG in1 in2 cp2 pr1 out st params: il=3.5
 Bg1 g1 0 V = max(0,min(1,(v(in1)-2.7)*50))
 Bg2 g2 0 V = max(0,min(1,(v(in2)-2.7)*50))
@@ -208,7 +208,7 @@ Sst st 0 nst 0 PGSC
 Iq1 in1 0 20u
 Iq2 out 0 250u
 .ends
-* TPS3839G33: 3,08 V / +31 mV, 200 ms
+* TPS3839G33 reset: 3.08 V, 31 mV hysteresis, 200 ms
 .subckt SUP vdd rst params: td=200m
 Bc cx 0 V = v(vdd)>(v(c)>0.5 ? 3.08 : 3.111) ? 1 : 0
 Rc cx c 1k
@@ -218,7 +218,7 @@ Ct t 0 {1u*td}
 Bo o 0 V = v(t)>1 ? v(vdd) : 0
 Ro o rst 1k
 .ends
-* BQ24650 ortalama: chgin vcc mpp ts vref fb srn srp ph stat1
+* BQ24650 charger
 .subckt CHGAVG chgin vcc mpp ts vref fb srn srp ph stat1
 Bvr vr0 0 V = v(vcc)>3.85 ? 3.3 : 0
 Rvr vr0 vref 5
@@ -238,7 +238,7 @@ Dfw 0 ph DLS2
 .model SPH SW (vt=0.5 vh=0.1 ron=60m roff=100meg)
 Bin chgin 0 I = v(d)*i(Vph)
 .ends
-* akım sınırlı yüksek taraf anahtarı: in out en flt
+* Current-limited high-side switch
 .subckt ILSW in out en flt params: ron=0.085 il=0.52 ven=1.1 tdf=7.5m tr=20u rpd=500k
 Rpd en 0 {rpd}
 Bon ox 0 V = v(en)>{ven} && v(in)>2.4 ? 1 : 0
@@ -259,7 +259,7 @@ FET={'SQJ431EP-T1_GE3':('SQJ431',(5,4,1)),'BSC520N15NS3G':('BSC520',(5,4,1)),'BS
 DIO={'S5MC':'DS5M','BZT52C12':'DZ12','BZT52C10':'DZ10','5.0SMDJ75A/TR13':'DSMDJ75','SMAJ100A':'DSMAJ100','SMAJ90A':'DSMAJ90','1N4148W':'DN4148','B5819W SL':'DB5819','SS34':'DSS34'}
 USED=set()
 def el(ref,ov={},dc=None):
-    """parça -> SPICE satırları. ov: değer ezme (tolerans / hata senaryosu)"""
+    """Return the SPICE lines of a part; ov overrides values for tolerance and fault cases."""
     p=P[ref]; q=p['pin']; k=re.sub(r'\d','',ref); m=p['mpn']; USED.add(ref); f=ov.get(ref)
     if k=='R': return [f"R{ref} {q['1']} {q['2']} {f or val(p['val'])}"]
     if k=='C':
@@ -304,7 +304,7 @@ class R:
         if not os.path.exists(f): raise RuntimeError(n+': '+'; '.join([l for l in open(f'sim/{n}.log',errors='replace').read().splitlines() if re.search('error|abort|singular|too small|fatal|warning: v',l,re.I)][:4]))
         a=np.loadtxt(f,skiprows=1); s.t=a[:,0];
         te=val(re.search(r'tran \S+ (\S+)',open(f'sim/{n}.cir').read())[1]) if n!='dbg' else 0
-        if n!='dbg' and (s.t[-1]<.99*te or 'aborted' in open(f'sim/{n}.log',errors='replace').read()): print('  !! YARIM KALDI',n,s.t[-1],te)
+        if n!='dbg' and (s.t[-1]<.99*te or 'aborted' in open(f'sim/{n}.log',errors='replace').read()): print('  !! INCOMPLETE',n,s.t[-1],te)
         s.v={k:a[:,i+1] for i,k in enumerate(JOBS[n])}
     def __getitem__(s,k): return s.v[k]
     def at(s,k,t): return float(np.interp(t,s.t,s.v[k]))
@@ -316,4 +316,4 @@ class R:
         x=s.v[k]; m=(s.t[1:]>=a)&((x[:-1]<lv)&(x[1:]>=lv) if up else (x[:-1]>lv)&(x[1:]<=lv)); i=np.where(m)[0]; return float(s.t[i[0]+1]) if len(i) else None
 RES=[]
 def rep(block,test,ok,txt):
-    ok=None if ok is None else bool(ok); RES.append((block,test,ok,txt)); print(('GEÇTİ ' if ok is True else 'KALDI ' if ok is False else 'BİLGİ '),block,'|',test,'|',txt,flush=True)
+    ok=None if ok is None else bool(ok); RES.append((block,test,ok,txt)); print(('PASS ' if ok is True else 'FAIL ' if ok is False else 'INFO '),block,'|',test,'|',txt,flush=True)

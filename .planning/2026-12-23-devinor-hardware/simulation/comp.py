@@ -16,4 +16,4 @@ if __name__=='__main__':
     for R3,C4,C5 in [(3.3e3,100e-9,0),(3.3e3,100e-9,4.7e-9),(2e3,100e-9,0),(2e3,100e-9,10e-9),(1e3,470e-9,0),(1.5e3,470e-9,0),(1e3,470e-9,10e-9),(1e3,470e-9,4.7e-9),(1e3,1e-6,0),(1e3,1e-6,10e-9),(680,1e-6,0)]:
         r=[(loop(*c[:2][:1],9.2,c[1],c[2],c[3],c[4],R3,C4,C5,c[5],c[6]),c) for c in C]
         a=min(r,key=lambda x:x[0][1]); g=min(r,key=lambda x:x[0][2]); fc=[x[0][0] for x in r]
-        print(f'R3 {R3:g} C4 {C4*1e9:g}n C5 {C5*1e9:g}n fc {min(fc):.0f}-{max(fc):.0f} | en az faz {a[0][1]:.0f}° {a[1]} | en az kazanç payı {g[0][2]:.1f} dB {g[1]}')
+        print(f'R3 {R3:g} C4 {C4*1e9:g}n C5 {C5*1e9:g}n fc {min(fc):.0f}-{max(fc):.0f} | min phase margin {a[0][1]:.0f}° {a[1]} | min gain margin {g[0][2]:.1f} dB {g[1]}')

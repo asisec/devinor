@@ -24,8 +24,8 @@ for n in names:
     except Exception as x: print(n,x); continue
     if n in('b5_36','b5_72','b5_95'):
         a=(4e-3,4.9e-3); b=(6.3e-3,6.95e-3); sw=r['v(n_sw_5v)']; m=(r.t>b[0])&(r.t<b[1]); f=np.sum((sw[m][:-1]<5)&(sw[m][1:]>=5))/(b[1]-b[0])
-        rep(B,f'{n[3:]} V giriş: açılış, 1 A yük, yük atma',4.85<r.avg('v(n_5v)',*b)<5.15 and r.mx('v(n_5v)')<5.5 and r.mn('v(n_5v)',5e-3)>4.6,f'boşta {r.avg("v(n_5v)",*a):.3f} V, 1 A\'de {r.avg("v(n_5v)",*b):.3f} V, dalgalanma {(r.mx("v(n_5v)",*b)-r.mn("v(n_5v)",*b))*1e3:.0f} mV, en az {r.mn("v(n_5v)",5e-3):.2f} V, en çok {r.mx("v(n_5v)"):.2f} V, {f/1e3:.0f} kHz')
+        rep(B,f'{n[3:]} V input: start-up, 1 A load, load release',4.85<r.avg('v(n_5v)',*b)<5.15 and r.mx('v(n_5v)')<5.5 and r.mn('v(n_5v)',5e-3)>4.6,f'no load {r.avg("v(n_5v)",*a):.3f} V, 1 A load {r.avg("v(n_5v)",*b):.3f} V, ripple {(r.mx("v(n_5v)",*b)-r.mn("v(n_5v)",*b))*1e3:.0f} mV, min {r.mn("v(n_5v)",5e-3):.2f} V, max {r.mx("v(n_5v)"):.2f} V, {f/1e3:.0f} kHz')
     if n=='b5_over':
-        k=np.where((r.t>5e-3)&(r['v(n_5v)']<4.75))[0]; rep(B,'Aşırı yük: 1 A → 1,6 A',None,f'çıkış {1+(r.t[k[0]]-5e-3)/2e-3*.6 if len(k) else 0:.2f} A\'de düşmeye başlıyor; bobin tepe akımı {r.mx("i(LL1)",4e-3):.2f} A')
-    if n=='b5_rel': rep(B,'BAT_RELEASE = 1',r.at('v(n_5v)',8.9e-3)<4.5,f'dönüştürücü durdu, 5 V {r.at("v(n_5v)",8.9e-3):.2f} V\'a iniyor')
+        k=np.where((r.t>5e-3)&(r['v(n_5v)']<4.75))[0]; rep(B,'Overload: 1 A → 1.6 A',None,f'output starts to drop at {1+(r.t[k[0]]-5e-3)/2e-3*.6 if len(k) else 0:.2f} A; inductor peak current {r.mx("i(LL1)",4e-3):.2f} A')
+    if n=='b5_rel': rep(B,'BAT_RELEASE = 1',r.at('v(n_5v)',8.9e-3)<4.5,f'converter stopped, 5 V rail falls to {r.at("v(n_5v)",8.9e-3):.2f} V')
 json.dump(RES,open('res_5v.json','w',encoding='utf-8'),ensure_ascii=False)

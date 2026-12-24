@@ -23,16 +23,16 @@ r=R('p1_ramp'); toff=r.cross('v(n_q1_g)',0,60e-3);
 def trip(r,a,top):
     d=r['v(%s)'%G]-r['v(n_ov_b)']; i=np.where((r.t>a)&(r.t<top)&(d>0.5))[0]; j=np.where((r.t>top)&(d<0.3))[0]
     return (r['v(%s)'%G][i[0]] if len(i) else None, r['v(%s)'%G][j[0]] if len(j) else None)
-a,b=trip(r,.25,1.32); rep('P1 95 V kesici','Yavaş yükselen akü gerilimi',85<a<98 and b and 85<b<a,f'{a:.1f} V\'ta kesti, {b:.1f} V\'ta geri bağladı; çıkış en çok {r.mx("v(%s)"%O):.1f} V')
+a,b=trip(r,.25,1.32); rep('P1 95 V cutoff','Slowly rising battery voltage',85<a<98 and b and 85<b<a,f'cut off at {a:.1f} V, reconnected at {b:.1f} V; output max {r.mx("v(%s)"%O):.1f} V')
 T=[trip(R(f'p1_mc{i}'),.25,.81) for i in range(MC)]; x=[t[0] for t in T if t[0]]; y=[t[1] for t in T if t[1]]
-rep('P1 95 V kesici',f'{MC} kart, parça toleransları',len(x)==MC and len(y)==MC and max(x)<100 and min(x)>88.8,f'kesme {min(x):.1f}–{max(x):.1f} V, geri bağlama {min(y):.1f}–{max(y):.1f} V')
+rep('P1 95 V cutoff',f'{MC} boards, part tolerances',len(x)==MC and len(y)==MC and max(x)<100 and min(x)>88.8,f'cutoff {min(x):.1f}–{max(x):.1f} V, reconnect {min(y):.1f}–{max(y):.1f} V')
 r=R('p1_plug84'); i=-r['i(Vb)']; e=r.integ(np.clip((r['v(%s)'%G]-r['v(%s)'%O]),0,None)*np.clip(i,0,None)); late=r.t>200e-6
-rep('P1 95 V kesici','84 V aküye canlı takma',i[late].max()<5 and r.at('v(%s)'%O,55e-3)>82,f'çıkış {r.at("v(%s)"%O,55e-3):.1f} V; dolum akımı en çok {i[late].max():.2f} A, takma ucu {i.max():.0f} A, Q1 enerjisi {e*1e3:.0f} mJ, |Vgs| en çok {np.abs(r["v(%s)"%G]-r["v(n_q1_g)"]).max():.1f} V')
-r=R('p1_surge'); rep('P1 95 V kesici','150 V, 100 ms darbe (2 A yükte)',r.mx('v(%s)'%O)<100 and r.at('v(%s)'%O,1.95)>75,f'çıkış en çok {r.mx("v(%s)"%O):.1f} V, giriş {r.mx("v(%s)"%G):.0f} V; darbeden sonra {r.at("v(%s)"%O,1.95):.1f} V, Q1 gerilimi en çok {(r["v(%s)"%G]-r["v(%s)"%O]).max():.0f} V')
-r=R('p1_rev'); rep('P1 95 V kesici','Ters bağlanan akü (-88 V)',r.mn('v(%s)'%O)>-1 and np.abs(r['i(Vb)'][r.t>1e-3]).max()<.01,f'çıkış {r.mn("v(%s)"%O):.2f} V, akım {np.abs(r["i(Vb)"][r.t>1e-3]).max()*1e6:.0f} uA')
-r=R('p1_low36'); rep('P1 95 V kesici','36 V akü, 3 A yük',36-r.at('v(%s)'%O,1.25)<2.5,f'çıkış {r.at("v(%s)"%O,1.25):.2f} V; Q1 |Vgs| {r.at("v(%s)"%G,1.25)-r.at("v(n_q1_g)",1.25):.1f} V, Q1 kaybı {(r.at("v(%s)"%G,1.25)-r.at("v(%s)"%O,1.25))*3:.2f} W')
+rep('P1 95 V cutoff','Hot-plug to an 84 V battery',i[late].max()<5 and r.at('v(%s)'%O,55e-3)>82,f'output {r.at("v(%s)"%O,55e-3):.1f} V; charging current max {i[late].max():.2f} A, plug-in peak {i.max():.0f} A, Q1 energy {e*1e3:.0f} mJ, |Vgs| max {np.abs(r["v(%s)"%G]-r["v(n_q1_g)"]).max():.1f} V')
+r=R('p1_surge'); rep('P1 95 V cutoff','150 V, 100 ms surge (2 A load)',r.mx('v(%s)'%O)<100 and r.at('v(%s)'%O,1.95)>75,f'output max {r.mx("v(%s)"%O):.1f} V, input {r.mx("v(%s)"%G):.0f} V; after the surge {r.at("v(%s)"%O,1.95):.1f} V, Q1 voltage max {(r["v(%s)"%G]-r["v(%s)"%O]).max():.0f} V')
+r=R('p1_rev'); rep('P1 95 V cutoff','Reversed battery (-88 V)',r.mn('v(%s)'%O)>-1 and np.abs(r['i(Vb)'][r.t>1e-3]).max()<.01,f'output {r.mn("v(%s)"%O):.2f} V, current {np.abs(r["i(Vb)"][r.t>1e-3]).max()*1e6:.0f} uA')
+r=R('p1_low36'); rep('P1 95 V cutoff','36 V battery, 3 A load',36-r.at('v(%s)'%O,1.25)<2.5,f'output {r.at("v(%s)"%O,1.25):.2f} V; Q1 |Vgs| {r.at("v(%s)"%G,1.25)-r.at("v(n_q1_g)",1.25):.1f} V, Q1 loss {(r.at("v(%s)"%G,1.25)-r.at("v(%s)"%O,1.25))*3:.2f} W')
 r=R('p1_short'); i=-r['i(Vb)']; m=r.t>50e-3; i2t=np.cumsum(i[m][1:]**2*np.diff(r.t[m])); tt=r.t[m][1:]-50e-3; p=(r['v(%s)'%G]-r['v(%s)'%O])*np.clip(i,0,None)
 for lim in (5,20): 
     k=np.where(i2t>lim)[0]; print('I2t',lim,'A2s:',tt[k[0]]*1e3 if len(k) else None,'ms')
-rep('P1 95 V kesici','Kart içinde VBAT_SW kısa devresi',None,f'akım {i[m].max():.0f} A, Q1 gücü {p[m].max():.0f} W, 1 ms enerji {r.integ(p,50e-3,51e-3):.2f} J')
+rep('P1 95 V cutoff','VBAT_SW short on the board',None,f'current {i[m].max():.0f} A, Q1 power {p[m].max():.0f} W, energy in 1 ms {r.integ(p,50e-3,51e-3):.2f} J')
 json.dump(RES,open('res_p1.json','w',encoding='utf-8'),ensure_ascii=False)

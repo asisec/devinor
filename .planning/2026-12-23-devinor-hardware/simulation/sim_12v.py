@@ -34,12 +34,12 @@ if __name__=='__main__':
         except Exception as x: print(n,x); continue
         if n in('c12_36','c12_72','c12_95'):
             a=(.3e-3,.39e-3); b=(.6e-3,.79e-3); sw=r['v(n_sw_12v)']; m=(r.t>b[0])&(r.t<b[1]); f=np.sum((sw[m][:-1]<15)&(sw[m][1:]>=15))/(b[1]-b[0])
-            rep(B,f'{n[4:]} V giriş: 1→4→0,5 A yük geçişi',11.6<r.avg('v(n_12v)',*b)<12.4 and r.mx('v(n_12v)',.3e-3)<13 and r.mn('v(n_12v)',.3e-3)>11,f'1 A\'de {r.avg("v(n_12v)",*a):.2f} V, 4 A\'de {r.avg("v(n_12v)",*b):.2f} V, dalgalanma {(r.mx("v(n_12v)",*b)-r.mn("v(n_12v)",*b))*1e3:.0f} mV, çökme {r.mn("v(n_12v)",.4e-3):.2f} V, aşma {r.mx("v(n_12v)",.8e-3):.2f} V, {f/1e3:.0f} kHz')
+            rep(B,f'{n[4:]} V input: 1→4→0.5 A load steps',11.6<r.avg('v(n_12v)',*b)<12.4 and r.mx('v(n_12v)',.3e-3)<13 and r.mn('v(n_12v)',.3e-3)>11,f'1 A: {r.avg("v(n_12v)",*a):.2f} V, 4 A: {r.avg("v(n_12v)",*b):.2f} V, ripple {(r.mx("v(n_12v)",*b)-r.mn("v(n_12v)",*b))*1e3:.0f} mV, dip {r.mn("v(n_12v)",.4e-3):.2f} V, overshoot {r.mx("v(n_12v)",.8e-3):.2f} V, {f/1e3:.0f} kHz')
         if n=='c12_over':
-            k=np.where((r.t>.36e-3)&(r['v(n_12v)']<11.75))[0]; rep(B,'Aşırı yük 4 → 9 A',None,f'{4+(r.t[k[0]]-.35e-3)/2e-3*5 if len(k) else 99:.1f} A\'de akım sınırına giriyor; bobin tepe {r.mx("i(LL2)",.4e-3):.1f} A')
-        if n=='c12_start': rep(B,'84 V, açılış (4 kat hızlandırılmış)',11.6<r.at('v(n_12v)',2.75e-3)<12.4 and r.mx('v(n_12v)')<13,f'çıkış {r.at("v(n_12v)",2.75e-3):.2f} V, en çok {r.mx("v(n_12v)"):.2f} V, bobin tepe {r.mx("i(LL2)"):.1f} A, PG {r.at("v(n_pg_12v)",2.75e-3):.1f} V')
-        if n=='c12_off': rep(B,'PWR12_EN = 0',r.mx('v(n_12v)')<.5,f'12 V kapalı kalıyor ({r.mx("v(n_12v)"):.2f} V)')
+            k=np.where((r.t>.36e-3)&(r['v(n_12v)']<11.75))[0]; rep(B,'Overload 4 → 9 A',None,f'current limit starts at {4+(r.t[k[0]]-.35e-3)/2e-3*5 if len(k) else 99:.1f} A; inductor peak {r.mx("i(LL2)",.4e-3):.1f} A')
+        if n=='c12_start': rep(B,'84 V start-up (sped up 4x)',11.6<r.at('v(n_12v)',2.75e-3)<12.4 and r.mx('v(n_12v)')<13,f'output {r.at("v(n_12v)",2.75e-3):.2f} V, max {r.mx("v(n_12v)"):.2f} V, inductor peak {r.mx("i(LL2)"):.1f} A, PG {r.at("v(n_pg_12v)",2.75e-3):.1f} V')
+        if n=='c12_off': rep(B,'PWR12_EN = 0',r.mx('v(n_12v)')<.5,f'12 V stays off ({r.mx("v(n_12v)"):.2f} V)')
         if n.startswith('c12_loss'):
             T=4.99e-6; b=(r.t[-1]-10*T,r.t[-1]); ph=r['i(Vq5)']*(r['v(n_vbat_sw)']-r['v(n_sw_12v)']); pl=-(r['i(Vq6)'])*0+r['i(Vq6)']*r['v(n_sw_12v)']
-            w=lambda y: r.integ(y,*b)/(b[1]-b[0]); rep(B,f'{n[8:]} V, 4 A: MOSFET kayıpları',None,f'üst Q5 {w(ph):.2f} W, alt Q6 {w(pl):.2f} W; Q5 kapı-kaynak {np.max((r["v(n_ho_12v)"]-r["v(n_sw_12v)"])[r.t>b[0]]):.1f} V, Q6 kapı {r.mx("v(n_lo_12v)",*b):.1f} V; SW tepe {r.mx("v(n_sw_12v)",*b):.0f} V, SW dip {r.mn("v(n_sw_12v)",*b):.1f} V')
+            w=lambda y: r.integ(y,*b)/(b[1]-b[0]); rep(B,f'{n[8:]} V, 4 A: MOSFET losses',None,f'high-side Q5 {w(ph):.2f} W, low-side Q6 {w(pl):.2f} W; Q5 gate-source {np.max((r["v(n_ho_12v)"]-r["v(n_sw_12v)"])[r.t>b[0]]):.1f} V, Q6 gate {r.mx("v(n_lo_12v)",*b):.1f} V; SW peak {r.mx("v(n_sw_12v)",*b):.0f} V, SW min {r.mn("v(n_sw_12v)",*b):.1f} V')
     json.dump(RES,open('res_12v_'+names[0]+'.json','w',encoding='utf-8'),ensure_ascii=False)

@@ -1,4 +1,4 @@
-"""TPS55340 siren çeviricisi: her anahtarlama çevrimini tek tek hesaplayan model (tepe akım kipli, eğim telafili, DCM dahil)."""
+"""Cycle-by-cycle model of the TPS55340 siren converter: peak current mode, slope compensation, DCM."""
 import numpy as np, itertools, sys
 from concurrent.futures import ProcessPoolExecutor
 F=477e3; T=1/F; RF=100e3; L=4.7e-6; RS=.015
@@ -11,7 +11,7 @@ def run(R3,C4,C5,vb,p,v12,en,tend,css=47e-9,Cp=220e-6*.8,Ep=.04,Cc=26e-6,ksl=1.,
         else: ss=max(0,ss-ss*T/(5e3*css)); 
         fb=pv*49.9/365.9; hi=min(3.1,ss)
         ig=max(-ib,min(ib,gm*(1.229-fb))) if e else 0
-        # COMP ağı: C5 üzerinde vc, R3 ile C4
+        # COMP network: vc is the voltage on C5, C4 sits behind R3
         a=T/(R3*C5)
         if a>.3:
             m=int(a/.3)+1
@@ -21,7 +21,6 @@ def run(R3,C4,C5,vb,p,v12,en,tend,css=47e-9,Cp=220e-6*.8,Ep=.04,Cc=26e-6,ksl=1.,
         if e:
             vc=min(max(vc,min(lo,hi)),hi)
         else: vc=0; vc4*=.98
-        # çevrim
         d1=max(.05,min(1,(vin)/(pv+.45))); Se=ksl*(.32/RF/(16*d1*6e-12)+.5e-6/6e-12)
         m1=(vin-i*.08)/l; vd=pv+.42; m2=(vd-vin)/l; dv=vc-Vth
         ts=T*(4 if fb<.9 and ss>1.7 else 1)
@@ -49,9 +48,9 @@ def cases(a):
     R3,C4,C5,ksl,gap,ib,vb,il=a[:8]; r={}
     kw=dict(ksl=ksl,gap=gap,ib=ib,ilim=il)
     if len(a)>8: kw['Cp']=a[8]*.8; kw['Ep']=.04*220e-6/a[8]
-    o=run(R3,C4,C5,vb,z,z,ON,.05,**kw); r['ac']=o[:,1].max()
-    o=run(R3,C4,C5,vb,lambda t:.2 if t<.03 or t>.05 else 6.,z,ON,.07,**kw); m=o[:,0]>.028; r['yuk']=o[m,1].min(); r['kalk']=o[m,1].max(); w=(o[:,0]>.045)&(o[:,0]<.0499); r['v6']=o[w,1].mean(); r['dal']=np.ptp(o[w,1])
-    o=run(R3,C4,C5,vb,lambda t:6.,lambda t:12. if t<.03 else 0.,ON,.05,v0=11.6,**kw); m=o[:,0]>.028; r['kes']=o[m,1].min(); w=o[:,0]>.045; r['kesv']=o[w,1].mean()
+    o=run(R3,C4,C5,vb,z,z,ON,.05,**kw); r['start_max']=o[:,1].max()
+    o=run(R3,C4,C5,vb,lambda t:.2 if t<.03 or t>.05 else 6.,z,ON,.07,**kw); m=o[:,0]>.028; r['load_min']=o[m,1].min(); r['release_max']=o[m,1].max(); w=(o[:,0]>.045)&(o[:,0]<.0499); r['load_avg']=o[w,1].mean(); r['ripple']=np.ptp(o[w,1])
+    o=run(R3,C4,C5,vb,lambda t:6.,lambda t:12. if t<.03 else 0.,ON,.05,v0=11.6,**kw); m=o[:,0]>.028; r['cut_min']=o[m,1].min(); w=o[:,0]>.045; r['cut_avg']=o[w,1].mean()
     return r
 COR=[(ksl,gap,ib,vb,il) for ksl in(.7,1.3) for gap,ib in((.2,55e-6),(.38,30e-6)) for vb,il in((4.0,5.25),(5.4,7.75))]
 if __name__=='__main__':
@@ -61,4 +60,4 @@ if __name__=='__main__':
     with ProcessPoolExecutor(8) as ex: R=list(ex.map(cases,[j[1] for j in jobs]))
     for c in CAND:
         rr=[x for x,j in zip(R,jobs) if j[0]==c]; q=[loop(x[0],9.0,x[1],x[2],x[3],x[4],*c,x[5],x[6]) for x in C]
-        print(f'R157 {c[0]} C210 {c[1]*1e9:.0f}n C211 {c[2]*1e9:.1f}n | faz payı {min(x[1] for x in q):.0f}° kazanç payı {min(x[2] for x in q):.0f} dB fc {min(x[0] for x in q):.0f}-{max(x[0] for x in q):.0f} | açılış ≤{max(x["ac"] for x in rr):.1f} V, 6 W yük ≥{min(x["yuk"] for x in rr):.2f} V, kalkınca ≤{max(x["kalk"] for x in rr):.1f} V, akü kesilince ≥{min(x["kes"] for x in rr):.2f} V, 6 W ort {min(x["v6"] for x in rr):.2f}, dalga {max(x["dal"] for x in rr)*1e3:.0f} mV',flush=True)
+        print(f'R157 {c[0]} C210 {c[1]*1e9:.0f}n C211 {c[2]*1e9:.1f}n | phase margin {min(x[1] for x in q):.0f}° gain margin {min(x[2] for x in q):.0f} dB fc {min(x[0] for x in q):.0f}-{max(x[0] for x in q):.0f} | start-up ≤{max(x["start_max"] for x in rr):.1f} V, 6 W load ≥{min(x["load_min"] for x in rr):.2f} V, load release ≤{max(x["release_max"] for x in rr):.1f} V, battery cut ≥{min(x["cut_min"] for x in rr):.2f} V, 6 W avg {min(x["load_avg"] for x in rr):.2f}, ripple {max(x["ripple"] for x in rr)*1e3:.0f} mV',flush=True)

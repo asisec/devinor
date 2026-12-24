@@ -1,4 +1,4 @@
-"""Ana akü yok, yedek pilden çalışma: siren yükselticisi (sabit güç) + LTE + yeni 3V3 yükleri. P1-P5 devresi EasyEDA ağ listesinden."""
+"""Siren, LTE and 3V3 loads on the backup pack with the main battery removed."""
 from simlib import *
 import sim_pwr as S
 from sim_pwr import tb,BUR
@@ -12,6 +12,6 @@ if __name__=='__main__':
     go(list(C),to=55,par=6)
     for n,(v,P) in C.items():
         try: r=R(n)
-        except Exception as e: print(n,'HATA',str(e)[:200]); continue
+        except Exception as e: print(n,'ERROR',str(e)[:200]); continue
         a=.08; vl=r['v(n_vlto)']; i=abs(r.avg('i(Vb)',a,.139)); pk=max(abs(r.mn('i(Vb)',a)),abs(r.mx('i(Vb)',a)))
-        print(f'LTO {v} V, siren girişi {P} W: VLTO en az {r.mn("v(n_vlto)",a):.2f}, VSYS en az {r.mn("v(n_vsys)",a):.2f}, 3V3 en az {r.mn("v(n_3v3)",a):.2f}, 3V8 en az {r.mn("v(n_3v8)",a):.2f}, pil akımı ort {i:.2f} A tepe {pk:.2f} A')
+        print(f'LTO {v} V, siren input {P} W: VLTO min {r.mn("v(n_vlto)",a):.2f}, VSYS min {r.mn("v(n_vsys)",a):.2f}, 3V3 min {r.mn("v(n_3v3)",a):.2f}, 3V8 min {r.mn("v(n_3v8)",a):.2f}, pack current avg {i:.2f} A, peak {pk:.2f} A')

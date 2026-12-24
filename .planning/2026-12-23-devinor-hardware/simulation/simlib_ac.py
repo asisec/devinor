@@ -1,4 +1,4 @@
-"""simlib'e ek: AC deneyi, yeni parça modelleri (P11-P15)."""
+"""AC analysis and extra diode models for pages P11 to P15."""
 from simlib import *
 import simlib
 simlib.DIO.update({'SMF5.0A':'DSMF5','SMF05CT1G':None})
