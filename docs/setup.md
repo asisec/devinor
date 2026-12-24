@@ -1,36 +1,36 @@
-# Kurulum (Windows, Docker ile)
+# Setup (Windows, with Docker)
 
-EasyEDA Pro Windows'ta çalışır. MCP sunucusu Docker konteynerindedir; bilgisayara Node.js kurmak gerekmez.
+EasyEDA Pro runs on Windows. The MCP server is in a Docker container; Node.js does not have to be installed on the computer.
 
-## Bir kez yapılacaklar
+## One-time steps
 
-1. [Docker Desktop](https://www.docker.com/products/docker-desktop/) kur ve aç.
-2. Proje klasöründe PowerShell açıp konteyneri başlat:
+1. Install and start [Docker Desktop](https://www.docker.com/products/docker-desktop/).
+2. Open PowerShell in the project folder and start the container:
 
    ```powershell
    docker compose up -d --build
    ```
 
-3. EasyEDA Pro'da **Advanced → Extensions Manager → Import Extension** ile `output\easyeda-bridge-extension.eext` dosyasını yükle.
-4. Eklentide **Allow External Interaction** seçeneğini aç, EasyEDA'yı tamamen kapatıp yeniden başlat.
+3. In EasyEDA Pro, use **Advanced → Extensions Manager → Import Extension** to load `output\easyeda-bridge-extension.eext`.
+4. Turn on **Allow External Interaction** for the extension, then close EasyEDA completely and start it again.
 
-Konteyner bundan sonra Docker Desktop ile birlikte kendiliğinden açılır.
+From then on the container starts by itself together with Docker Desktop.
 
-## Ana kart şeması
+## Main board schematic
 
-EasyEDA projesinin kopyası `hardware/devinor-main-board` klasöründedir. Açmak için klasörü EasyEDA Pro'nun `projects` klasörüne kopyala ve `devinor-main-board.eprj3` dosyasını aç.
+A copy of the EasyEDA project is in `hardware/devinor-main-board`. To open it, copy the folder into the `projects` folder of EasyEDA Pro and open `devinor-main-board.eprj3`.
 
-## Her çalışmada
+## Every session
 
-1. Docker Desktop ve EasyEDA Pro açık olsun; EasyEDA'da projeyi aç.
-2. Claude Code'u proje klasöründe **yerel** oturum olarak aç, sorarsa `easyeda` sunucusuna izin ver.
-3. EasyEDA'da **MCP Bridge → Connect Local MCP** seç. Bağlantı yalnızca Claude oturumu açıkken kurulur.
+1. Have Docker Desktop and EasyEDA Pro running, and open the project in EasyEDA.
+2. Open Claude Code in the project folder as a **local** session; allow the `easyeda` server if asked.
+3. In EasyEDA choose **MCP Bridge → Connect Local MCP**. The connection is made only while a Claude session is open.
 
-Gerber, BOM ve diğer çıktılar `output` klasörüne yazılır.
+Gerber, BOM and other outputs are written to the `output` folder.
 
-## Sorun giderme
+## Troubleshooting
 
-- **Konteyner çalışıyor mu:** `docker logs easyeda-mcp` çıktısında "Waiting for EasyEDA on port 49620" yazmalı.
-- **"port is not available" / "access permissions" hatası:** Windows bu portu ayırmış olabilir. Proje klasöründe `.env` dosyası
-  oluşturup `EASYEDA_PORT=49625` yaz (49620–49629 arası olmalı) ve 2. adımı tekrarla.
-- **PCB'de iz çizme araçları yok:** `.mcp.json` içinde `TOOL_PROFILE=pro` değerini `full` yap ve Claude oturumunu yeniden aç.
+- **Is the container running:** the output of `docker logs easyeda-mcp` should contain "Waiting for EasyEDA on port 49620".
+- **"port is not available" / "access permissions" error:** Windows may have reserved this port. Create a `.env` file in the project folder,
+  write `EASYEDA_PORT=49625` (must be between 49620 and 49629) and repeat step 2.
+- **No tools for routing tracks on the PCB:** change `TOOL_PROFILE=pro` to `full` in `.mcp.json` and reopen the Claude session.
