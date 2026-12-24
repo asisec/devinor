@@ -1,0 +1,18 @@
+services:
+  easyeda-mcp:
+    container_name: easyeda-mcp
+    build: ./docker/easyeda-mcp
+    image: devinor/easyeda-mcp:1.30.3
+    init: true
+    restart: unless-stopped
+    ports:
+      # The EasyEDA extension only tries 127.0.0.1, ports 49620-49629.
+      - "127.0.0.1:${EASYEDA_PORT:-49620}:49620"
+    volumes:
+      - data:/data
+      - ./output:/output
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  data:

@@ -1,0 +1,2 @@
+# EasyEDA project files must stay byte-identical
+hardware/** -text

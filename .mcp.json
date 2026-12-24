@@ -1,11 +1,14 @@
 {
   "mcpServers": {
     "easyeda": {
-      "command": "cmd",
-      "args": ["/c", "npx", "-y", "easyeda-mcp-pro@1.30.3"],
-      "env": {
-        "TOOL_PROFILE": "pro"
-      }
+      "command": "docker",
+      "args": [
+        "exec", "-i",
+        "-e", "TOOL_PROFILE=pro",
+        "easyeda-mcp",
+        "node", "--import", "./exit-on-disconnect.mjs",
+        "node_modules/easyeda-mcp-pro/dist/index.js"
+      ]
     }
   }
 }

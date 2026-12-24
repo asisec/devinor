@@ -1,0 +1,7 @@
+{
+  "name": "devinor-easyeda-mcp",
+  "private": true,
+  "dependencies": {
+    "easyeda-mcp-pro": "1.30.3"
+  }
+}
