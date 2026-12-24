@@ -16,6 +16,10 @@ EasyEDA Pro Windows'ta çalışır. MCP sunucusu Docker konteynerindedir; bilgis
 
 Konteyner bundan sonra Docker Desktop ile birlikte kendiliğinden açılır.
 
+## Ana kart şeması
+
+EasyEDA projesinin kopyası `hardware/devinor-ana-kart` klasöründedir. Açmak için klasörü EasyEDA Pro'nun `projects` klasörüne kopyala ve `devinor-ana-kart.eprj3` dosyasını aç.
+
 ## Her çalışmada
 
 1. Docker Desktop ve EasyEDA Pro açık olsun; EasyEDA'da projeyi aç.
