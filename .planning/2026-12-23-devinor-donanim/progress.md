@@ -20,3 +20,7 @@
 - Deneme betikleri `simulasyon/` klasöründe; ngspice `devinor-ngspice` konteynerinde.
 - Şema: LTE, GNSS, kamera modülü ve ses çizildi, 5 yeni sayfa (P11 LTE ve SIM, P12 GNSS, ses kodlayıcı ve mikrofon, P13 kamera modülü, P14 kamera beslemesi ve USB, P15 yükselteç ve siren beslemesi; 157 parça). P6'daki 23 hat bağlandı. Toplam 493 parça, 319 ağ; EasyEDA'nın ağ listesi elle yazılmış listeyle aynı, tek uçlu ağ yok. ERC: 1 kayıt, U27'nin ayak izi yok (PCB adımında çizilecek). P6 ve P11–P15 disk dosyaları canlı şemayla aynı; P1–P5 ve P7–P10 değişmedi.
 - Yedek pil + siren + LTE benzetimi yapıldı (`simulasyon/sim_siren.py`, `sim_siren2.py`); eşikler `findings.md` içinde ve P15 notunda. P11–P15'in geri kalanı benzetimde denenmedi.
+- U27 kamera modülünün ayak izi çizildi (112 bacak, 30×30 mm, 1,00 mm aralık, ortada 24×24 mm boşluk). ERC 0 kayıt.
+- P11–P15 simülasyonda denendi; 3 tasarım hatası bulundu ve şemada düzeltildi: SIM koruması D18 SMF05C → D18 + D27 USBLC6-2SC6 (P11), anten besleme direnci R133'e paralel R160 47 Ω (P12), siren çeviricisi C212 220 µF + R157 4,3 kΩ + C210 68 nF + C211 1 nF (P15). Yeni devrelerde 39 deneme geçti, 2 bilgi.
+- P1–P10 denemeleri yeni ağ listesiyle yinelendi: 64 geçti, 2 kaldı (önceden bilinen sınır durumları), 17 bilgi. Toplam 496 parça, 319 ağ; ERC 0, ağ listesi planla aynı, disk doğrulandı. Gerçek kartta ölçüm yok.
+- Çalışma GitHub'a gönderildi (`main`): EasyEDA projesi `hardware/devinor-ana-kart`, sayfa görüntüleri `docs/sema`, rapor `docs/simulasyon-raporu.html`.
