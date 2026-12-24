@@ -4,10 +4,10 @@
 48/60/72 V elektrikli kasalı motosikletler için dış ortama dayanıklı, JLCPCB'de üretilebilir PCBA. Mimari: `docs/mimari.md`.
 
 ## Next Step
-Kullanıcının Windows bilgisayarında yerel oturum aç, köprü eklentisini kur ve `easyeda_bridge_status` ile bağlantıyı doğrula.
+Phase 3: Gidon kartı şeması. Başlamadan karar: Bluetooth (ESP32-C6) gidon kartının denetleyicisi mi olacak? (`findings.md`)
 
 ## Current Phase
-Phase 2
+Phase 3
 
 ## Phases
 
@@ -19,21 +19,24 @@ Phase 2
 
 ### Phase 2: Onay ve MCP bağlantısı
 - [x] Mimari kullanıcı tarafından onaylandı
-- [x] `.mcp.json` eklendi
-- [ ] MCP kullanıcı bilgisayarında çalışıyor
-- **Status:** in_progress
+- [x] MCP sunucusu Docker'a alındı, sahte EasyEDA istemcisiyle denendi
+- [x] MCP kullanıcı bilgisayarında çalışıyor
+- **Status:** complete
 
 ### Phase 3: Şema (EasyEDA Pro)
-- [ ] Güç girişi ve 95 V kesici (önce)
-- [ ] Besleme ve yedek pil
-- [ ] STM32, sensörler, araç arayüzü
-- [ ] LTE, GNSS, kamera modülü, ses
+- [x] Güç girişi ve 95 V kesici (EasyEDA projesi `devinor-ana-kart`, sayfa P1)
+- [x] Besleme ve yedek pil (sayfa P2–P5)
+- [x] STM32, sensörler, araç arayüzü (sayfa P6–P10)
+- [x] ERC uyarıları giderildi; P1–P10 simülasyonda denendi, çıkan 3 tasarım hatası düzeltildi (`output/simulasyon-raporu.html`)
+- [x] LTE, GNSS, kamera modülü, ses (sayfa P11–P15; P6'daki 23 hat bağlandı)
+- [ ] LTE ve gidon akımları belli olunca 5 V güç payını yeniden dene
 - [ ] Gidon kartı
 - [ ] ERC ve easyeda-schematic-review temiz
-- **Status:** pending
+- **Status:** in_progress
 
 ### Phase 4: PCB yerleşimi
 - [ ] docs/mimari.md açık doğrulamaları kapandı
+- [ ] U27 (Luckfox Core1106) ayak izini çiz; ERC'deki tek kayıt budur
 - [ ] Yerleşim, yönlendirme, DRC temiz
 - **Status:** pending
 
@@ -46,6 +49,7 @@ Phase 2
 | Decision | Rationale |
 |----------|-----------|
 | Tüm mimari kararlar `docs/mimari.md` içinde | Tek kaynak, tekrar yok |
+| MCP sunucusu Docker'da çalışır, EasyEDA Pro Windows'ta | Kullanıcı kararı |
 | 112 araması bu sürümde devre dışı (otomatik ve düğme) | Kullanıcı kararı |
 | Commit mesajları İngilizce; Claude yazar veya ortak yazar olarak eklenmez | Kullanıcı kararı |
 
