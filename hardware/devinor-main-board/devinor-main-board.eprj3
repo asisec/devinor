@@ -1,11 +1,11 @@
 {
-  "name": "devinor-ana-kart",
+  "name": "devinor-main-board",
   "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
   "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
   "created_at": "2026-12-24 11:24:08",
   "updated_at": "2026-12-24 11:24:08",
   "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
-  "content": "Elektrikli kasali motosiklet kontrol unitesi, ana kart",
+  "content": "Electric cargo motorcycle control unit, main board",
   "archive": false,
   "cbb_project": 0,
   "thumb": "",
@@ -31,8 +31,8 @@
         "name": "Schematic1",
         "board": "6b5aa006b8f36c7e",
         "source": "",
-        "version": "1798121695879",
-        "updateTime": 1798121695879
+        "version": "1798124358416",
+        "updateTime": 1798124358416
       }
     },
     "sheets": {
@@ -44,6 +44,60 @@
         "source": "",
         "version": "1798109568707",
         "updateTime": 1798109568707
+      },
+      "693816fda24d17bf": {
+        "uuid": "693816fda24d17bf",
+        "title": "P10",
+        "schematic_uuid": "cf428e23ff71d375",
+        "zIndex": 10,
+        "source": "",
+        "version": "1798106481372",
+        "updateTime": 1798106481372
+      },
+      "4c7b82b398b0a14b": {
+        "uuid": "4c7b82b398b0a14b",
+        "title": "P11",
+        "schematic_uuid": "cf428e23ff71d375",
+        "zIndex": 11,
+        "source": "",
+        "version": "1798124358416",
+        "updateTime": 1798124358416
+      },
+      "c3fc8d83df5b81b0": {
+        "uuid": "c3fc8d83df5b81b0",
+        "title": "P12",
+        "schematic_uuid": "cf428e23ff71d375",
+        "zIndex": 12,
+        "source": "",
+        "version": "1798121369492",
+        "updateTime": 1798121369492
+      },
+      "671e7191cf3335f1": {
+        "uuid": "671e7191cf3335f1",
+        "title": "P13",
+        "schematic_uuid": "cf428e23ff71d375",
+        "zIndex": 13,
+        "source": "",
+        "version": "1798118272291",
+        "updateTime": 1798118272291
+      },
+      "7d064e81114e3a73": {
+        "uuid": "7d064e81114e3a73",
+        "title": "P14",
+        "schematic_uuid": "cf428e23ff71d375",
+        "zIndex": 14,
+        "source": "",
+        "version": "1798118323254",
+        "updateTime": 1798118323254
+      },
+      "73f187ccefa545af": {
+        "uuid": "73f187ccefa545af",
+        "title": "P15",
+        "schematic_uuid": "cf428e23ff71d375",
+        "zIndex": 15,
+        "source": "",
+        "version": "1798121695879",
+        "updateTime": 1798121695879
       },
       "e30941c63a369323": {
         "uuid": "e30941c63a369323",
@@ -116,60 +170,6 @@
         "source": "",
         "version": "1798111482777",
         "updateTime": 1798111482777
-      },
-      "693816fda24d17bf": {
-        "uuid": "693816fda24d17bf",
-        "title": "P10",
-        "schematic_uuid": "cf428e23ff71d375",
-        "zIndex": 10,
-        "source": "",
-        "version": "1798106481372",
-        "updateTime": 1798106481372
-      },
-      "4c7b82b398b0a14b": {
-        "uuid": "4c7b82b398b0a14b",
-        "title": "P11",
-        "schematic_uuid": "cf428e23ff71d375",
-        "zIndex": 11,
-        "source": "",
-        "version": "1798121670763",
-        "updateTime": 1798121670763
-      },
-      "c3fc8d83df5b81b0": {
-        "uuid": "c3fc8d83df5b81b0",
-        "title": "P12",
-        "schematic_uuid": "cf428e23ff71d375",
-        "zIndex": 12,
-        "source": "",
-        "version": "1798121369492",
-        "updateTime": 1798121369492
-      },
-      "671e7191cf3335f1": {
-        "uuid": "671e7191cf3335f1",
-        "title": "P13",
-        "schematic_uuid": "cf428e23ff71d375",
-        "zIndex": 13,
-        "source": "",
-        "version": "1798118272291",
-        "updateTime": 1798118272291
-      },
-      "7d064e81114e3a73": {
-        "uuid": "7d064e81114e3a73",
-        "title": "P14",
-        "schematic_uuid": "cf428e23ff71d375",
-        "zIndex": 14,
-        "source": "",
-        "version": "1798118323254",
-        "updateTime": 1798118323254
-      },
-      "73f187ccefa545af": {
-        "uuid": "73f187ccefa545af",
-        "title": "P15",
-        "schematic_uuid": "cf428e23ff71d375",
-        "zIndex": 15,
-        "source": "",
-        "version": "1798121695879",
-        "updateTime": 1798121695879
       }
     },
     "pcbs": {

@@ -18,7 +18,7 @@ Konteyner bundan sonra Docker Desktop ile birlikte kendiliğinden açılır.
 
 ## Ana kart şeması
 
-EasyEDA projesinin kopyası `hardware/devinor-ana-kart` klasöründedir. Açmak için klasörü EasyEDA Pro'nun `projects` klasörüne kopyala ve `devinor-ana-kart.eprj3` dosyasını aç.
+EasyEDA projesinin kopyası `hardware/devinor-main-board` klasöründedir. Açmak için klasörü EasyEDA Pro'nun `projects` klasörüne kopyala ve `devinor-main-board.eprj3` dosyasını aç.
 
 ## Her çalışmada
 

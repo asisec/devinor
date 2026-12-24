@@ -5,7 +5,7 @@
 - Bilgisayarda Node yok sayılır. Skill betikleri Docker ile çalışır: `docker run --rm -v "${PWD}:/work" -w /work devinor/easyeda-mcp:1.30.3 node .claude/skills/easyeda-schematic-review/scripts/review.mjs run --source file --netlist <dosya.enet> --mode quick --out output/review`.
 - Araç sayısı: `pro` 119 araç, `full` 136 araç. PCB'de iz çizme yalnızca `full` profilde; Phase 4'te `TOOL_PROFILE` değiştirilecek.
 - Yedek: EasyEDA istemcisi 4.1.70+ içindeki resmî sunucu, `easyeda-pro --mcp stdio`.
-- Parça, stok, enerji ve risk bulguları: `docs/mimari.md`.
+- Parça, stok, enerji ve risk bulguları: `docs/architecture.md`.
 - 95 V kesici (hesap ve benzetim, ölçüm değil): kesme 94,6 V (en kötü 91,7–98,1), geri bağlanma 90,9 V (en kötü 88,2–94,1). 150 V darbede çıkış en çok 94,4 V. Boşta akım 72 V'ta yaklaşık 64 µA (0,11 Wh/gün).
 - `VBAT_SW` sınırları: toplam kapasite en çok 47 µF; gerilim yükselirken yükler (LM5164, LM5146) kapalı kalmalı. Kart sigortası F1 yalnızca 50 A keser; akü tarafında kablo üstü en az 125 V DC, en az 1 kA kesme kapasiteli sigorta gerekir.
 - EasyEDA MCP sınırları (1.30.3): parça silme ve döndürme reddediliyor; `add_wire` her T birleşiminde yeni ad etiketi bırakıyor, bu yüzden `netName` yalnızca ilk parçada verilmeli (denenmedi). `project_save` yetmiyor; EasyEDA'nın kaydet düğmesi gerekiyor.
@@ -34,7 +34,7 @@
 - Yazılım kuralları (P11–P15): modül kapalıyken `GNSS_MCU_TX`, `CAM_MCU_TX` = 0; LTE kapalıyken `LTE_MCU_RX`, `LTE_RI`, `LTE_STATUS` için STM32 iç direnci açık; U27 -20…60 °C dışında açılmaz.
 - İlk örnekte ölçülecek: LTE uykudayken `LTE_RI` ve 1,8 V davranışı; 25 kHz ses çıkışı; siren yükselticisinin kararlılığı (hesapta faz payı en az 54°, C206 polimer tip kalmalı).
 - EasyEDA penceresi başka pencereyle tamamen örtülünce betiklerdeki beklemeler durma noktasına gelir ve çağrılar zaman aşımına uğrar; çizim sırasında pencere görünür olmalı. Tel oluşturma eşzamanlı çalışmaz, sırayla yapılmalı. Koordinatlar 5'in katı olmalı, yoksa ERC ızgara uyarısı verir.
-- GitHub'daki `hardware/devinor-ana-kart` bir kopyadır; asıl dosyalar EasyEDA'nın kendi proje klasöründedir. Şema değişince kopya yenilenip gönderilmeli. Depo herkese açık.
+- GitHub'daki `hardware/devinor-main-board` bir kopyadır; asıl dosyalar EasyEDA'nın kendi proje klasöründedir. Şema değişince kopya yenilenip gönderilmeli. Depo herkese açık.
 - P11–P15 simülasyonu (ölçüm değil): siren 6 W'ta çalarken ana akü sökülürse yükselteç beslemesi en kötü 6,5 V, siren başlarken 8,3 V (yükselteç 4,2 V altında kapanır); çevirici faz payı en az 54°. SIM veri yükselmesi 0,62 µs. Anten 10 mA'de 2,9 V, 25 mA'de 2,6 V; kısa devrede 124 mA. Kamera 5 V'u en çok 5,39 V. 1. kamera kablosu kısa devre olunca 2. kamera 4,7 V ile çalışmayı sürdürür.
 - Yazılım kuralı: siren çalarken `SIREN_BST_EN` hep 1 tutulur; ana akü sökülürse ses kesilmez.
 - Kapasite uyarısı: SIM, USB ve anten hatlarında koruma diyodunun kapasitesine bak (SMF05C 80 pF, SIM için çok yüksek).
