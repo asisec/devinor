@@ -19,7 +19,7 @@ These were not specified separately; they were assumed. If any of them is wrong,
 
 Two PCBs and ready-made waterproof external units:
 
-- **Main board:** 6 layers, about 160 × 110 mm. Power, processors, LTE, audio. In an aluminium IP67 enclosure; plastic on the antenna side.
+- **Main board:** 6 layers, about 160 × 110 mm. Power, processors, LTE, audio. In an aluminium IP67 enclosure, with insulating thermal pads between the bottom side of the board and the enclosure; plastic on the antenna side.
 - **Handlebar board:** 4 layers, small. ESP32-C6 controller with Bluetooth, fingerprint, NFC, keypad, small display, SOS/cancel button, motion sensor, warning LED.
   It is connected to the main board with one 6-wire cable (supply, CAN, SOS). The SOS button has its own wire, so it works even if this board is off or faulty.
 - **External units:** 3x4 membrane keypad and 128x64 display on the handlebar, 4 load cells, rear-view camera + display, alarm camera, horn speaker, ultrasonic speaker, microphone, antennas.

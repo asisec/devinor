@@ -260,6 +260,8 @@ Sf flt 0 f 0 PGSF
 FET={'SQJ431EP-T1_GE3':('SQJ431',(5,4,1)),'BSC520N15NS3G':('BSC520',(5,4,1)),'BSS131H6327':('BSS131',(3,1,2)),'2N7002':('N7002',(3,1,2)),'AO3400A':('AO3400',(3,1,2)),'AO3401A':('AO3401',(3,1,2)),'SI2325DS-T1-GE3':('SI2325',(3,1,2))}
 DIO={'S5MC':'DS5M','BZT52C12':'DZ12','BZT52C10':'DZ10','5.0SMDJ75A/TR13':'DSMDJ75','SMAJ100A':'DSMAJ100','SMAJ90A':'DSMAJ90','1N4148W':'DN4148','B5819W SL':'DB5819','SS34':'DSS34','SS5150B':'DSS5150'}
 USED=set()
+# Track resistance from the finished PCB (0.5 oz inner copper), ohm; used only when PCB_R is set
+PCB={'F2':0.023,'L1':0.037,'L2':0.014,'U7':{'10':0.021}} if os.environ.get('PCB_R') else {}
 def el(ref,ov={},dc=None):
     """Return the SPICE lines of a part; ov overrides values for tolerance and fault cases."""
     p=P[ref]; q=p['pin']; k=re.sub(r'\d','',ref); m=p['mpn']; USED.add(ref); f=ov.get(ref)
@@ -268,9 +270,9 @@ def el(ref,ov={},dc=None):
         ic=0
         if isinstance(f,tuple): f,ic=f
         c=f or val(p['val']); return [f"C{ref} {q['1']} {q['2']}_{ref} {c} ic={ic}",f"RE{ref} {q['2']}_{ref} {q['2']} {0.25 if c>=20e-6 and 'V' in (m or '')[:2] else 0.01}"]
-    if k=='L': return [f"L{ref} {q['1']} {q['2']}_{ref} {f or val(p['val'])}",f"RE{ref} {q['2']}_{ref} {q['2']} {0.05}"]
+    if k=='L': return [f"L{ref} {q['1']} {q['2']}_{ref} {f or val(p['val'])}",f"RE{ref} {q['2']}_{ref} {q['2']} {0.05+PCB.get(ref,0)}"]
     if k=='FB': return [f"R{ref} {q['1']} {q['2']} 0.15"]
-    if k=='F': return [f"R{ref} {q['1']} {q['2']} 0.03"]
+    if k=='F': return [f"R{ref} {q['1']} {q['2']} {0.03+PCB.get(ref,0)}"]
     if k=='Q':
         if m.startswith('MMBT2907'): return [f"Q{ref} {q['3']} {q['1']} {q['2']} Q2907"]
         mod,o=FET[m]; return [f"M{ref} {q[str(o[0])]} {q[str(o[1])]} {q[str(o[2])]} {mod}"]
@@ -283,7 +285,7 @@ def el(ref,ov={},dc=None):
     if ref=='U3': return ['XU3 '+' '.join(q[i] for i in '1 3 4 5 11 10 13 14 17 18 19 20'.split())+f' LM5146 T={val(P["R29"]["val"])/1e10} vr={(f or 0.8) if not isinstance(f,tuple) else 0.8} e0={1 if isinstance(f,tuple) else 0}','RRT '+q['2']+' 0 1k']
     if ref=='U4': return ['XU4 n_chg_in '+' '.join(q[i] for i in '1 2 4 6 8 9 10 14 3'.split())+' CHGAVG']
     if ref=='U5': return ['XU5 '+' '.join(q[i] for i in '7 2 3 6 1 9'.split())+' MUXAVG','R5a '+q['8']+' '+q['1']+' 1m','R5b '+q['10']+' 0 1k','R5c '+q['11']+' 0 1meg']
-    if ref in('U6','U7'): return [f'X{ref} '+' '.join(q[i] for i in '10 12 3 4 14'.split())+' BBAVG',f'R{ref}a '+q['1']+' '+q['10']+' 1m']
+    if ref in('U6','U7'): return [f'X{ref} '+' '.join('pcb_'+ref+'_'+i if i in PCB.get(ref,{}) else q[i] for i in '10 12 3 4 14'.split())+' BBAVG',f'R{ref}a '+q['1']+' '+q['10']+' 1m']+[f'Rp{ref}{i} pcb_{ref}_{i} {q[i]} {v}' for i,v in PCB.get(ref,{}).items()]
     if ref=='U8': return ['XU8 '+q['3']+' '+q['2']+f' SUP td={f or 0.2}']
     if ref in('U17','U18'): return [f'X{ref} '+' '.join(q[i] for i in '8 5 3 14'.split())+' ILSW ron=0.08 il=1.9 ven=1.6 tdf=100u rpd=175k']
     if ref=='U19': return ['XU19 '+' '.join(q[i] for i in '1 6 3 4'.split())+' ILSW ron=0.085 il=0.52 ven=1.0']

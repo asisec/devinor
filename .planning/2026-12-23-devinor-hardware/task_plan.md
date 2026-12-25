@@ -4,7 +4,7 @@
 A PCBA for 48/60/72 V electric cargo motorcycles that withstands outdoor use and can be manufactured at JLCPCB. Architecture: `docs/architecture.md`.
 
 ## Next Step
-Phase 5: manufacturing files, when the user gives the go-ahead.
+Phase 5: the manufacturing files are ready; the NFC coil and the order approval are open.
 
 ## Current Phase
 Phase 5
@@ -47,16 +47,17 @@ Phase 5
 - **Status:** complete
 
 ### Phase 5: Manufacturing files
-- [ ] Gerber, BOM, CPL; stock refreshed (jlcpcb)
-- [ ] Stackup: 0.1 mm between top and inner 1 on the main board, 1 oz inner copper; recalculate the impedance if it differs
-- [ ] Check the paste layer and the copper areas in the finished Gerber files
-- [ ] NFC coil chosen or drawn (about 1.0 µH), `ANT1` added to the BOM
+- [x] Gerber, BOM, CPL; stock refreshed (`manufacturing/`)
+- [x] Stackup: `JLC061611-2116` for the main board (0.109 mm between top and inner 1, 1 oz inner copper); impedance recalculated
+- [x] Paste layer and copper checked in the finished Gerber files; connections rebuilt from them match the schematic
+- [x] `ANT1` added to the parts list
+- [ ] NFC coil chosen or drawn (about 1.0 µH)
 - [ ] Order only with the user's approval
-- **Status:** pending
+- **Status:** in progress
 
 ### Phase 6: First sample
 - [ ] Open verifications in `docs/architecture.md` (most need a measurement on the board)
-- [ ] Temperature of the supply paths and of D28 at full load
+- [ ] Temperature of the supply paths and of D28 at full load, with thermal pads fitted
 - **Status:** pending
 
 ## Decisions Made

@@ -41,3 +41,6 @@
 - The routes were calculated with an own script outside EasyEDA, because the built-in autorouter left 22 DRC records on the handlebar board. The routes were then written into the project through the EasyEDA API.
 - Faults found after DRC was already clean, and fixed: 28 supply copper areas were empty under the GND area; three supply paths were too narrow (0.45–0.8 mm); part names on the board overlapped.
 - Nothing was manufactured or measured.
+- All simulations repeated with the current netlist (499 parts): 122 passed, 1 failed (LTO at 3.4 V with 2G, known limit case), 20 info. Repeated again with the track resistance of the finished board: the same result (`PCB_R=1` in `simulation/simlib.py`). `simulation/nl.out` is now the current netlist.
+- Voltage drop on the supply paths and the board temperature calculated from the finished copper. The board stays unchanged, but it needs thermal pads to the aluminium housing.
+- Manufacturing files exported for both boards: `manufacturing/` (Gerber, parts list, placement, order settings, stock). The connections rebuilt from the Gerber files match the schematic of both boards. Nothing was ordered.

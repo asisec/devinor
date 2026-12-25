@@ -63,7 +63,9 @@ Width of the narrowest place on the widest path, measured on the finished copper
 
 Directly at small chips the tracks are narrower, because the pads are (for example 0.3 mm at U7 and 0.45 mm at U33).
 
-The supply areas are mostly on inner 3. The copper thickness of the inner layers is chosen when ordering; 1 oz is recommended for the main board, 0.5 oz carries clearly less current. The temperature of these paths must be measured on the first sample at full load.
+The supply areas are mostly on inner 3. The copper thickness of the inner layers is chosen when ordering; 1 oz is recommended for the main board. The largest voltage drop on a supply path is 128 mV with 0.5 oz and 73 mV with 1 oz (backup pack to the siren, 5.6 A); all simulations give the same result with these track resistances. The temperature must be measured on the first sample at full load.
+
+The main board needs insulating thermal pads between its bottom side and the aluminium housing. Positions and estimated temperatures: `manufacturing/README.md` and `docs/simulation-report.html`.
 
 ## 5 V converter
 
@@ -79,13 +81,13 @@ The input capacitor C9 is 3.7 mm from U2 and the diode D28 is 3.5 mm from U2 (pa
 | Hub, second pair | 12.4 mm |
 | Camera 1 / camera 2 | 3.1 / 11.8 mm |
 
-Both lines of a pair have the same length to within 0.1 mm. Impedance, from an own two-dimensional calculation: 85–97 Ω for the main board pairs (target 90 Ω ± 15 %) and 50 Ω for the antenna lines. The calculation assumes 0.1 mm between the top layer and inner 1 with a dielectric constant of 4.1; on a known reference line it reads about 5 % low. The stackup chosen when ordering must match this, otherwise the widths have to be calculated again. The USB lines on the handlebar board are full speed and at most 5 mm long; their impedance is not critical.
+Both lines of a pair have the same length to within 0.1 mm. Impedance, from an own two-dimensional calculation: 85–97 Ω for the main board pairs (target 90 Ω ± 15 %) and 50 Ω for the antenna lines. The calculation assumes 0.1 mm between the top layer and inner 1 with a dielectric constant of 4.1; on a known reference line it reads about 5 % low. With 1 oz inner copper the JLCPCB stackup `JLC061611-2116` (0.109 mm, 4.16) gives 88–101 Ω and 52 Ω. With any other stackup the values have to be calculated again. The USB lines on the handlebar board are full speed and at most 5 mm long; their impedance is not critical.
 
 The ESD protection parts sit next to their connectors: U35 at J13 (1.9–3.2 mm), D29 at J16 (3.0–3.6 mm), D7 at J3 (2.7 mm).
 
 ## Decisions
 
-- **NFC coil:** it is not drawn on the handlebar board. The parts and the ground layers leave no free 40 × 40 mm area, and copper under the coil would weaken it. `ANT1` is a 2-pin header for a separate coil behind the reader face of the housing. The coil still has to be chosen or drawn (about 1.0 µH), and `ANT1` has to be added to the BOM.
+- **NFC coil:** it is not drawn on the handlebar board. The parts and the ground layers leave no free 40 × 40 mm area, and copper under the coil would weaken it. `ANT1` is a 2-pin header for a separate coil behind the reader face of the housing. The coil still has to be chosen or drawn (about 1.0 µH). `ANT1` is in the parts list in `manufacturing/`.
 - **Test points:** none were added. The supplies can be measured on large capacitor pads:
 
 | Supply | Pad | Supply | Pad |
