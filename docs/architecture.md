@@ -27,7 +27,7 @@ Two PCBs and ready-made waterproof external units:
 A single main board was chosen because board-to-board connectors are the most common point of failure under vibration.
 
 ```
-Battery 36–90 V ─ DC fuse ─ reverse polarity ─ TVS ─ 95 V cutoff ─┬─ LM5164 → 5 V (always on)
+Battery 36–90 V ─ DC fuse ─ reverse polarity ─ TVS ─ 95 V cutoff ─┬─ LM5013 → 5 V (always on)
                                                                   └─ LM5146 → 12 V (when needed)
 12 V ─ BQ24650 ─ LTO backup pack ─┐
 5 V ──────────────────────────────┴─ TPS2121 ─ 3.8 V LTE / 3.3 V STM32
@@ -49,7 +49,7 @@ Stock was read through jlcsearch on 23 December 2026; it must be refreshed befor
 | Positioning | u-blox MAX-M10S | 1430 | Works independently, also during a call |
 | Tip-over | LSM6DSV32X + LIS2DUX12 | 3944 / 4712 | Two different sensors confirm each other |
 | Load measurement | ADS124S08 | 3852 | Reads 4 cells separately; also sees an unbalanced load |
-| Always-on supply | LM5164 (100 V) | 4349 | Very low idle current |
+| Always-on supply | LM5013 (100 V, 3.5 A) | 20650 | Very low idle current; LTE and the handlebar board together need up to 1.28 A (stock read on 25 December 2026) |
 | 12 V supply | LM5146 (100 V) | 1086 | About 40 W |
 | Backup pack charging | BQ24650 | 5102 | Adjustable voltage, suits LTO |
 | Power mux | TPS2121 | 27029 | Seamless switchover |
@@ -101,7 +101,7 @@ When the main battery falls to the low-voltage threshold, the unit releases it a
 | 72 V NMC (20S) | 84.0 V |
 | 48 V lower limit | ~36–42 V |
 
-The absolute maximum of the LM5164 and LM5146 is 100 V; the margin is narrow. A cutoff with a 200 V MOSFET therefore disconnects the input above 95 V,
+The absolute maximum of the LM5013 and LM5146 is 100 V; the margin is narrow. A cutoff with a 200 V MOSFET therefore disconnects the input above 95 V,
 and the unit runs on the backup pack meanwhile. This block is the first circuit to verify.
 
 ## Easily missed electric vehicle risks
@@ -138,7 +138,7 @@ To be closed before the PCB layout starts:
 
 ## Sources
 
-- [LM5164](https://www.ti.com/lit/ds/symlink/lm5164.pdf), [LM5146](https://www.ti.com/lit/ds/symlink/lm5146.pdf), [LTC7801](https://www.analog.com/en/products/ltc7801.html), [LM5169-Q1](https://www.ti.com/product/LM5169-Q1)
+- [LM5013](https://www.ti.com/product/LM5013), [LM5146](https://www.ti.com/lit/ds/symlink/lm5146.pdf), [LTC7801](https://www.analog.com/en/products/ltc7801.html), [LM5169-Q1](https://www.ti.com/product/LM5169-Q1)
 - [Core1106](https://www.waveshare.com/core1106.htm), [A7672 band list](https://www.rbtronic.com.ua/simcom/LTE/A7672/A7670_SIM7070_A7672X_Series_Compatible_Design_V1.02.pdf), [EG915N standby current](https://developer.quectel.com/wp-content/uploads/2024/09/Quectel_EG915N_Series_QuecOpen_Hardware_Design_V1.1.pdf)
 - [LTO cell](https://www.acada.eu/en/shop/200226-battery-cell-lto-24v-1500mah-weldable-40549/document/226), [R503](https://www.adafruit.com/products/4651)
 - [Acoustic deterrence, 2024](https://informahealthcare.com/doi/full/10.1080/09524622.2024.2377552), [Habituation](https://www.mdpi.com/2673-4133/6/4/79)

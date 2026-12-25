@@ -4,7 +4,7 @@
 A PCBA for 48/60/72 V electric cargo motorcycles that withstands outdoor use and can be manufactured at JLCPCB. Architecture: `docs/architecture.md`.
 
 ## Next Step
-Phase 3: Retest the 5 V power margin with the handlebar currents (`findings.md`); the LTE current is still needed.
+Phase 3: ERC and easyeda-schematic-review clean, for the main board and the handlebar board.
 
 ## Current Phase
 Phase 3
@@ -30,7 +30,7 @@ Phase 3
 - [x] ERC warnings fixed; P1–P10 tested in simulation, the 3 design faults found were fixed (`docs/simulation-report.html`)
 - [x] LTE, GNSS, camera module, audio (pages P11–P15; the 23 lines on P6 connected)
 - [x] P11–P15 tested in simulation, the 3 design faults found were fixed; P1–P10 repeated with the new netlist
-- [ ] Retest the 5 V power margin once the LTE and handlebar currents are known
+- [x] Retest the 5 V power margin with the LTE and handlebar currents; LM5164 replaced with LM5013 (page P2)
 - [x] Handlebar board (EasyEDA project `devinor-handlebar-board`, pages H1–H4)
 - [ ] ERC and easyeda-schematic-review clean
 - **Status:** in_progress
@@ -38,6 +38,7 @@ Phase 3
 ### Phase 4: PCB layout
 - [ ] Open verifications in docs/architecture.md closed
 - [x] U27 (Luckfox Core1106) footprint drawn; ERC 0 records
+- [ ] 5 V converter (P2): short loop between U2, D28 and the input capacitors; large copper area for D28
 - [ ] Leave a 24×24 mm opening (slot) under U27; the module has 1.3 mm tall parts on its underside
 - [ ] Check the solder paste layer: many library footprints have a paste expansion of -3937 (may be without paste)
 - [ ] Handlebar board: draw the NFC coil (`ANT1`, about 40 × 40 mm, 4 turns, about 1.0 µH) and keep copper away from the ESP32-C6 antenna

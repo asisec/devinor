@@ -29,6 +29,7 @@ MODELS=r"""
 .model DBAV99 D (is=2.5e-9 n=1.75 rs=0.7 cjo=1.5p tt=6n bv=100)
 .model DB5819 D (is=3e-6 n=1.05 rs=0.08 cjo=110p bv=40)
 .model DSS34 D (is=5e-6 n=1.05 rs=0.04 cjo=250p bv=40)
+.model DSS5150 D (is=2e-6 n=1.05 rs=0.09 cjo=300p bv=170)
 .model DSR D (is=1e-9 n=0.05 rs=1m)
 .model SWI SW (vt=0.5 vh=0.1 ron=1 roff=100meg)
 * ATL431LI: 15 mA max, ~3 us internal delay
@@ -66,28 +67,29 @@ S3 p3 p2 ns 0 CNT
 S4 p8 p9 ns 0 CNT
 .model CNT SW (vt=0.7 vh=0.1 ron=0.05 roff=1g)
 .ends
-* LM5164 constant on-time buck: FB 1.2 V, EN 1.5/1.4 V, soft start 3 ms, limits 1.5/1.2 A, 0.725/0.33 ohm, tON=RON/(2.5*VIN)
-.subckt LM5164 vin en ron fb pg bst sw params: vr=1.2
+* LM5013 constant on-time buck, pin-compatible with the LM5164: 0.25 ohm switch, external diode, 3.5 ms soft start, peak limit 4.2 A (3.7 to 5 A), tON=RON/(2.5*VIN)
+* The off time after a limit trip is not given as a formula in the data sheet; 0.07 us*VIN/(FB+0.2) is assumed
+.subckt LM5013 vin en ron fb pg bst sw params: vr=1.2 ip=4.2
 Vron ron 0 1
 Ben enx 0 V = (v(en) > (v(e)>0.5 ? 1.4 : 1.5)) && (v(vin) > 5.7) ? 1 : 0
 Ren enx e 1k
 Cen e 0 1n
 Bss 0 ss I = v(e)>0.5 ? (v(ss)<1.3 ? 10u : 0) : -0.01*v(ss)
-Css ss 0 25n
+Css ss 0 29n
 Bct 0 ct I = v(q)>0.5 ? 0.025*v(vin)*abs(i(Vron)) : -1m*v(ct)
 Cct ct 0 10p
-Btm 0 tm I = v(q)<0.5 ? (v(tm)<2 ? 200u : 0) : -1m*v(tm)
+Btm 0 tm I = v(q)<0.5 ? (v(tm)<2 ? (v(lt)>0.5 ? 143u*(max(0,v(fb))+0.2)/max(6,v(vin)) : 40u) : 0) : -1m*v(tm)
 Ctm tm 0 10p
-Bil ilx 0 V = v(il)>0.5 ? (i(Vs)>1.2 ? 1 : 0) : (i(Vs)>1.5 ? 1 : 0)
+Bil ilx 0 V = i(Vs)>{ip} ? 1 : 0
 Ril ilx il 1k
 Cil il 0 5p
+Blt 0 lt I = v(il)>0.5 ? 1m*(1-v(lt)) : ((v(q)<0.5 && v(tm)>1) ? -1m*v(lt) : 0)
+Clt lt 0 10p
 Bq qx 0 V = v(e)>0.5 ? (v(q)>0.5 ? ((v(ct)>1 || v(il)>0.5) ? 0 : 1) : ((v(fb)<min({vr},v(ss)) && v(tm)>1 && v(il)<0.5) ? 1 : 0)) : 0
 Rq qx q 1k
 Cq q 0 5p
 S1 vin swi q 0 HS
-.model HS SW (vt=0.5 vh=0.05 ron=0.725 roff=20meg)
-D1 0 swi DLS
-.model DLS D (is=1e-9 n=0.05 rs=0.33)
+.model HS SW (vt=0.5 vh=0.05 ron=0.25 roff=20meg)
 Vs swi sw 0
 Csw sw 0 150p
 Rb bst sw 1meg
@@ -256,7 +258,7 @@ Sf flt 0 f 0 PGSF
 .ends
 """
 FET={'SQJ431EP-T1_GE3':('SQJ431',(5,4,1)),'BSC520N15NS3G':('BSC520',(5,4,1)),'BSS131H6327':('BSS131',(3,1,2)),'2N7002':('N7002',(3,1,2)),'AO3400A':('AO3400',(3,1,2)),'AO3401A':('AO3401',(3,1,2)),'SI2325DS-T1-GE3':('SI2325',(3,1,2))}
-DIO={'S5MC':'DS5M','BZT52C12':'DZ12','BZT52C10':'DZ10','5.0SMDJ75A/TR13':'DSMDJ75','SMAJ100A':'DSMAJ100','SMAJ90A':'DSMAJ90','1N4148W':'DN4148','B5819W SL':'DB5819','SS34':'DSS34'}
+DIO={'S5MC':'DS5M','BZT52C12':'DZ12','BZT52C10':'DZ10','5.0SMDJ75A/TR13':'DSMDJ75','SMAJ100A':'DSMAJ100','SMAJ90A':'DSMAJ90','1N4148W':'DN4148','B5819W SL':'DB5819','SS34':'DSS34','SS5150B':'DSS5150'}
 USED=set()
 def el(ref,ov={},dc=None):
     """Return the SPICE lines of a part; ov overrides values for tolerance and fault cases."""
@@ -277,7 +279,7 @@ def el(ref,ov={},dc=None):
         return [f"D{ref} {q['2']} {q['1']} {DIO[m]}"]
     if ref=='U1': return [f"XU1 {q['1']} {q['2']} {q['3']} ATL431 vr={f or 2.5}"]
     if ref=='K1': return ["XK1 "+' '.join(q[str(i)] for i in range(1,11))+f" TQ2SA st0={f or 0}"]
-    if ref=='U2': return ['XU2 '+' '.join(q[i] for i in '2 3 4 5 6 7 8'.split())+f' LM5164 vr={f or 1.2}']
+    if ref=='U2': return ['XU2 '+' '.join(q[i] for i in '2 3 4 5 6 7 8'.split())+(f' LM5013 ip={f[1]}' if isinstance(f,tuple) else f' LM5013 vr={f or 1.2}')]
     if ref=='U3': return ['XU3 '+' '.join(q[i] for i in '1 3 4 5 11 10 13 14 17 18 19 20'.split())+f' LM5146 T={val(P["R29"]["val"])/1e10} vr={(f or 0.8) if not isinstance(f,tuple) else 0.8} e0={1 if isinstance(f,tuple) else 0}','RRT '+q['2']+' 0 1k']
     if ref=='U4': return ['XU4 n_chg_in '+' '.join(q[i] for i in '1 2 4 6 8 9 10 14 3'.split())+' CHGAVG']
     if ref=='U5': return ['XU5 '+' '.join(q[i] for i in '7 2 3 6 1 9'.split())+' MUXAVG','R5a '+q['8']+' '+q['1']+' 1m','R5b '+q['10']+' 0 1k','R5c '+q['11']+' 0 1meg']
@@ -289,9 +291,9 @@ def el(ref,ov={},dc=None):
 def block(refs,ov={}): return '\n'.join(l for r in refs.split() for l in el(r,ov))
 def rng(k,a,b): return ' '.join(f'{k}{i}' for i in range(a,b+1))
 JOBS={}
-def job(name,body,tran,vec,opt='',ic=False,lin=False):
+def job(name,body,tran,vec,opt='',ic=False,lin=False,rel='2e-3'):
     vs=' '.join(vec); JOBS[name]=vec
-    open(f'sim/{name}.cir','w').write(f"* {name}\n{MODELS}\n{body}\n.option method=gear reltol=2e-3 abstol=1e-10 vntol=1e-5 itl4=60 gmin=1e-13 rshunt=1e12 {opt}\n.control\nsave {vs}\ntran {tran}{' uic' if ic else ''}\nrusage time totiter accept rejected\nset wr_vecnames\nset wr_singlescale{chr(10)+'linearize '+vs if lin else ''}\nwrdata {name}.dat {vs}\nquit\n.endc\n.end\n")
+    open(f'sim/{name}.cir','w').write(f"* {name}\n{MODELS}\n{body}\n.option method=gear reltol={rel} abstol=1e-10 vntol=1e-5 itl4=60 gmin=1e-13 rshunt=1e12 {opt}\n.control\nsave {vs}\ntran {tran}{' uic' if ic else ''}\nrusage time totiter accept rejected\nset wr_vecnames\nset wr_singlescale{chr(10)+'linearize '+vs if lin else ''}\nwrdata {name}.dat {vs}\nquit\n.endc\n.end\n")
 def go(names=None,to=50,par=2):
     names=list(names or JOBS); g=os.getpid(); open(f'sim/list{g}.txt','w',newline='\n').write('\n'.join(names)+'\n')
     for n in names:

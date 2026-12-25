@@ -15,7 +15,7 @@ ov={**{c:22e-6*.6 for c in('C16','C17','C58','C59','C60','C65','C66','C67')},**{
 pw=lambda *a: 'PWL('+' '.join(f'{x:g}' for x in a)+')'
 def pul(t,w,h=3.3): return pw(0,0,t,0,t+1e-6,h,t+w,h,t+w+1e-6,0)
 b=pin('F1.1') if 'F1' in P else 'n_bat_in'
-def mk(i3=.15,hmi=.3,lto=4.4,bat=pw(0,0,5e-3,0,5.1e-3,72,.36,72,.3601,100,.4,100,.4001,72,.46,72,.4601,0),sw=pw(0,1,.46,1,.4601,0),il=1.4): return f"""{block(' '.join(allr),ov)}
+def mk(i3=.15,hmi=.3,lto=4.4,bat=pw(0,0,5e-3,0,5.1e-3,72,.36,72,.3601,100,.4,100,.4001,72,.46,72,.4601,0),sw=pw(0,1,.46,1,.4601,0),il=3.8): return f"""{block(' '.join(allr),ov)}
 Vbat vb0 0 {bat}
 Sb vb0 vb1 sb 0 SBAT
 .model SBAT SW(vt=.5 vh=.1 ron=0.05 roff=100meg)
@@ -31,7 +31,7 @@ Ral alx al 1k
 Dal al alx DAL
 .model DAL D(is=1e-9 n=0.3 rs=1)
 Cal al 0 8u
-XB5 n_vbat_sw n_en_5v n_5v BUCKAVG v0=5.0 il={il} tss=3m
+XB5 n_vbat_sw n_en_5v n_5v BUCKAVG v0=5.0 il={il} tss=3.5m
 Rbl n_5v 0 1k
 Spg5 {pin('U2.6')} 0 vr5 n_5v PGSB2
 Vr5 vr5 0 4.625
@@ -73,7 +73,7 @@ Vrl n_bat_release 0 0"""
 V=['v(n_bat_in)','v(n_vbat_sw)','v(n_5v)','v(n_12v)','v(n_vsys)','v(n_3v3)','v(n_3v8)','v(n_vlto)','v(n_vhmi)','v(n_elock_out)','v(xk1.st)','v(n_pwr_src)','i(Vb)','v(n_rcam_12v)','v(n_key_f)','v(n_en_12v)']
 F=dict(i3=.35,hmi=.5)
 SC={'sy_full':(mk(lto=0,sw=pw(0,1,9,1),bat=pw(0,0,5e-3,0,5.1e-3,72),**F),.36),'sy_ov':(mk(bat=pw(0,0,5e-3,0,5.1e-3,72,.33,72,.3301,100,.38,100,.3801,72),sw=pw(0,1,9,1)),.45),'sy_cut':(mk(bat=pw(0,0,5e-3,0,5.1e-3,72),sw=pw(0,1,.31,1,.3101,0,.38,0,.3801,1)),.46)}
-for n,(b,e) in SC.items(): job(n,b,f'5u {e} 0 10u',V,ic=True)
+for n,(b,e) in SC.items(): job(n,b,f'5u {e} 0 10u',V,rel='3e-3',ic=True)
 if __name__=='__main__':
     go(to=75,par=2); RES.clear(); B='Whole board'; v=lambda r,k,t: r.at(f'v(n_{k})',t); lo=lambda r,k,a,b=9: r.mn(f'v(n_{k})',a,b)
     r=R('sy_full'); rep(B,'Battery plug-in → start-up → key → unlock → charge → LTE (no LTO, all loads)',lo(r,'12v',.28)>11.4 and lo(r,'3v3',.12)>3.2 and v(r,'elock_out',.35)>70,f'12 V min {lo(r,"12v",.28):.2f} V, 5 V min {lo(r,"5v",.28):.2f} V, 3V3 min {lo(r,"3v3",.12):.2f} V, motor line {v(r,"elock_out",.35):.1f} V, EN_12V min {lo(r,"en_12v",.28):.2f} V')
