@@ -4,10 +4,10 @@
 A PCBA for 48/60/72 V electric cargo motorcycles that withstands outdoor use and can be manufactured at JLCPCB. Architecture: `docs/architecture.md`.
 
 ## Next Step
-Phase 4: PCB layout, starting with the open verifications in `docs/architecture.md`.
+Phase 5: manufacturing files, when the user gives the go-ahead.
 
 ## Current Phase
-Phase 4
+Phase 5
 
 ## Phases
 
@@ -36,20 +36,27 @@ Phase 4
 - **Status:** complete
 
 ### Phase 4: PCB layout
-- [ ] Open verifications in docs/architecture.md closed
 - [x] U27 (Luckfox Core1106) footprint drawn; ERC 0 records
-- [ ] 5 V converter (P2): short loop between U2, D28 and the input capacitors; large copper area for D28
-- [ ] Leave a 24×24 mm opening (slot) under U27; the module has 1.3 mm tall parts on its underside
-- [ ] Check the solder paste layer: many library footprints have a paste expansion of -3937 (may be without paste)
-- [ ] Handlebar board: draw the NFC coil (`ANT1`, about 40 × 40 mm, 4 turns, about 1.0 µH) and keep copper away from the ESP32-C6 antenna
-- [ ] Service USB protection (U35, D29 on the main board, D7 on the handlebar board) right next to its connector; USB pairs 90 Ω
-- [ ] Decide on test points for the supply nets
-- [ ] Placement, routing, DRC clean
-- **Status:** pending
+- [x] 5 V converter (P2): short loop between U2, D28 and the input capacitors; large copper area for D28
+- [x] Leave a 24×24 mm opening (slot) under U27; the module has 1.3 mm tall parts on its underside
+- [x] Solder paste layer checked: footprints with a paste expansion of -3937 have separate paste shapes; only U27 has no paste (soldered by hand)
+- [x] Handlebar board: copper kept away from the ESP32-C6 antenna; no room for the NFC coil, `ANT1` is a header for a separate coil
+- [x] Service USB protection (U35, D29 on the main board, D7 on the handlebar board) right next to its connector; USB pairs 85–97 Ω (calculation)
+- [x] Test points: none, the supplies are measured on capacitor pads (`docs/pcb-layout.md`)
+- [x] Placement, routing, DRC clean on both boards (`docs/pcb-layout.md`)
+- **Status:** complete
 
 ### Phase 5: Manufacturing files
 - [ ] Gerber, BOM, CPL; stock refreshed (jlcpcb)
+- [ ] Stackup: 0.1 mm between top and inner 1 on the main board, 1 oz inner copper; recalculate the impedance if it differs
+- [ ] Check the paste layer and the copper areas in the finished Gerber files
+- [ ] NFC coil chosen or drawn (about 1.0 µH), `ANT1` added to the BOM
 - [ ] Order only with the user's approval
+- **Status:** pending
+
+### Phase 6: First sample
+- [ ] Open verifications in `docs/architecture.md` (most need a measurement on the board)
+- [ ] Temperature of the supply paths and of D28 at full load
 - **Status:** pending
 
 ## Decisions Made

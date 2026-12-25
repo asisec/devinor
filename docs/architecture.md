@@ -1,6 +1,6 @@
 # Electric cargo motorcycle control unit: hardware architecture
 
-Version: 1 (23 December 2026). Status: **approved**; the schematics of the main board and the handlebar board are drawn.
+Version: 1 (23 December 2026). Status: **approved**; the schematics and PCB layouts of the main board and the handlebar board are drawn (`docs/pcb-layout.md`).
 Scope: electric cargo motorcycles with 48 / 60 / 72 V batteries only.
 
 ## Assumptions
@@ -125,7 +125,7 @@ and the unit runs on the backup pack meanwhile. This block is the first circuit 
 
 ## Open verifications
 
-To be closed before the PCB layout starts:
+Still open after the PCB layout. Most need a measurement on the first sample, a document or an answer from a supplier:
 
 - [ ] 95 V cutoff: 150 V surge test
 - [ ] Core1106 / RV1106 operating temperature range (no document found)
