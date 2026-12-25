@@ -4,10 +4,10 @@
 A PCBA for 48/60/72 V electric cargo motorcycles that withstands outdoor use and can be manufactured at JLCPCB. Architecture: `docs/architecture.md`.
 
 ## Next Step
-Phase 3: ERC and easyeda-schematic-review clean, for the main board and the handlebar board.
+Phase 4: PCB layout, starting with the open verifications in `docs/architecture.md`.
 
 ## Current Phase
-Phase 3
+Phase 4
 
 ## Phases
 
@@ -32,8 +32,8 @@ Phase 3
 - [x] P11–P15 tested in simulation, the 3 design faults found were fixed; P1–P10 repeated with the new netlist
 - [x] Retest the 5 V power margin with the LTE and handlebar currents; LM5164 replaced with LM5013 (page P2)
 - [x] Handlebar board (EasyEDA project `devinor-handlebar-board`, pages H1–H4)
-- [ ] ERC and easyeda-schematic-review clean
-- **Status:** in_progress
+- [x] ERC and easyeda-schematic-review clean; missing ESD protection on the service USB lines added (`docs/schematic-review.md`)
+- **Status:** complete
 
 ### Phase 4: PCB layout
 - [ ] Open verifications in docs/architecture.md closed
@@ -42,6 +42,8 @@ Phase 3
 - [ ] Leave a 24×24 mm opening (slot) under U27; the module has 1.3 mm tall parts on its underside
 - [ ] Check the solder paste layer: many library footprints have a paste expansion of -3937 (may be without paste)
 - [ ] Handlebar board: draw the NFC coil (`ANT1`, about 40 × 40 mm, 4 turns, about 1.0 µH) and keep copper away from the ESP32-C6 antenna
+- [ ] Service USB protection (U35, D29 on the main board, D7 on the handlebar board) right next to its connector; USB pairs 90 Ω
+- [ ] Decide on test points for the supply nets
 - [ ] Placement, routing, DRC clean
 - **Status:** pending
 
