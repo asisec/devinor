@@ -44,3 +44,9 @@
 - All simulations repeated with the current netlist (499 parts): 122 passed, 1 failed (LTO at 3.4 V with 2G, known limit case), 20 info. Repeated again with the track resistance of the finished board: the same result (`PCB_R=1` in `simulation/simlib.py`). `simulation/nl.out` is now the current netlist.
 - Voltage drop on the supply paths and the board temperature calculated from the finished copper. The board stays unchanged, but it needs thermal pads to the aluminium housing.
 - Manufacturing files exported for both boards: `manufacturing/` (Gerber, parts list, placement, order settings, stock). The connections rebuilt from the Gerber files match the schematic of both boards. Nothing was ordered.
+- NFC coil chosen: TE Connectivity L000643-01. The NXP antenna guide AN13219 could be read this time; the filter and receive values on H3 match it. New test `simulation/sim_nfc.py`: it showed that R17 and R18 (100 mW) were too weak.
+- No suitable coil was found in the JLCPCB stock list, so it is bought separately. Stock and price were read from one distributor only.
+
+## 2026-12-26
+
+- Handlebar board: R17 and R18 changed to ERJPA3J2R2V (333 mW). All NFC checks now pass. The notes on H3 (separate coil, 4.5 V rule) and H4 (4.5 V rule) were corrected. Checked: ERC 0, DRC 0, same connections, and every copper, mask, paste and silkscreen layer identical to the last export. Only the parts list changed.

@@ -87,7 +87,7 @@ The ESD protection parts sit next to their connectors: U35 at J13 (1.9–3.2 mm)
 
 ## Decisions
 
-- **NFC coil:** it is not drawn on the handlebar board. The parts and the ground layers leave no free 40 × 40 mm area, and copper under the coil would weaken it. `ANT1` is a 2-pin header for a separate coil behind the reader face of the housing. The coil still has to be chosen or drawn (about 1.0 µH). `ANT1` is in the parts list in `manufacturing/`.
+- **NFC coil:** it is not drawn on the handlebar board. The parts and the ground layers leave no free 40 × 40 mm area, and copper under the coil would weaken it. `ANT1` is a 2-pin header for a separate coil behind the reader face of the housing. Chosen coil: TE Connectivity L000643-01 (0.9 µH, ferrite, 43.7 × 29.9 mm); mounting rules are in `manufacturing/README.md`. `ANT1` is in the parts list in `manufacturing/`.
 - **Test points:** none were added. The supplies can be measured on large capacitor pads:
 
 | Supply | Pad | Supply | Pad |

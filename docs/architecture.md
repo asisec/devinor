@@ -132,7 +132,7 @@ Still open after the PCB layout. Most need a measurement on the first sample, a 
 - [ ] VoLTE voice calls with the A7672E-FASE on Turkish operators
 - [ ] IP67 fingerprint module: the common R503 is only IP65
 - [ ] Membrane keypad and display models: pin order, operating temperature, readability in sunlight
-- [ ] NFC antenna: the matching values are calculated start values and must be tuned on the real board in its housing
+- [ ] NFC antenna: coil chosen (TE Connectivity L000643-01). The matching values follow the NXP guide AN13219 and are calculated start values; they must be tuned, and the reading distance measured, on the real board in its housing
 - [ ] Motor controller wiring diagrams of the target vehicles; wire colours and signal levels vary by brand
 - [ ] LTO cell datasheet and a supplier for series production
 

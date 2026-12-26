@@ -4,7 +4,7 @@
 A PCBA for 48/60/72 V electric cargo motorcycles that withstands outdoor use and can be manufactured at JLCPCB. Architecture: `docs/architecture.md`.
 
 ## Next Step
-Phase 5: the manufacturing files are ready; the NFC coil and the order approval are open.
+Phase 5: the manufacturing files are ready; the NFC coil is chosen. Open: price and part directions at JLCPCB, order approval.
 
 ## Current Phase
 Phase 5
@@ -51,7 +51,9 @@ Phase 5
 - [x] Stackup: `JLC061611-2116` for the main board (0.109 mm between top and inner 1, 1 oz inner copper); impedance recalculated
 - [x] Paste layer and copper checked in the finished Gerber files; connections rebuilt from them match the schematic
 - [x] `ANT1` added to the parts list
-- [ ] NFC coil chosen or drawn (about 1.0 µH)
+- [x] NFC coil chosen: TE Connectivity L000643-01 (0.9 µH), checked with `simulation/sim_nfc.py`
+- [x] Handlebar board: R17 and R18 changed to ERJPA3J2R2V (C445778, 333 mW, same size), notes on H3 and H4 corrected, parts list exported again
+- [ ] Price and part directions checked at JLCPCB (needs a login by the user)
 - [ ] Order only with the user's approval
 - **Status:** in progress
 

@@ -38,9 +38,22 @@ Date: 2026-12-25. Made from the EasyEDA projects in `hardware/`. **Nothing has b
 | U27, Core1106 camera module | Main | Bought separately and soldered by hand; it has no solder paste opening |
 | C25, R26, C148, C149 | Main | Left empty on purpose (tuning places) |
 | R21, R22 | Handlebar | Left empty on purpose (tuning places) |
-| NFC coil | Handlebar | Not chosen yet; about 1.0 µH, connected to `ANT1` |
+| NFC coil, TE Connectivity L000643-01 | Handlebar | Not found in the JLCPCB stock list; bought separately and wired to `ANT1` by hand (see "NFC coil") |
 
 `ANT1` is marked "not in BOM" in the EasyEDA project and was added to the parts list here. When the files are exported again, it has to be added again.
+
+## NFC coil
+
+**TE Connectivity L000643-01**: flexible coil with ferrite and adhesive, 43.7 × 29.9 mm plus an 11 mm tail with two solder pads, 0.33 mm thick, 0.9 µH, 0.8 Ω, −40 to +85 °C ([data sheet](https://www.mouser.com/pdfDocs/L000643_A.pdf)). One per handlebar board. DigiKey Canada listed 947 pieces at 10.11 CAD each on 25 December 2026. The tuning capacitors on the board stay as they are.
+
+1. Solder a twisted pair of at most 50 mm to the two pads and to `ANT1`; the direction does not matter. Do not use a plug-in connector, and fix the wire so that vibration cannot break it. A 150 mm wire lowers the coil current by almost half.
+2. The side with the TE logo faces the card. The adhesive and the ferrite are on the back, so stick the coil to a plastic carrier behind the reader face, not to the inside of the face itself.
+3. The reader face must be plastic. Keep metal away from the front, and leave as much space as possible to the handlebar board behind the coil.
+4. Do not cover the antenna end of the ESP32-C6 module (U3) with the coil.
+
+Second choice: Amphenol ST0812-11-N03-A (30 × 30 mm, 1.1 µH). It needs C28 and C29 = 150 pF instead of 180 pF.
+
+R17 and R18 are 333 mW parts (ERJPA3J2R2V, C445778), because they carry up to about 190 mW while the transmitter is on. Do not replace them with a normal 100 mW resistor of the same size.
 
 ## Checks on these files
 
@@ -67,7 +80,7 @@ Checked with jlcsearch, a third-party copy of the JLCPCB stock; most values are 
 | TQ2SA-L2-5V-Z | C2684450 | 1078 | 1078 sets |
 | A7672E-FASE | C5370391 | 1160 | 1160 sets |
 
-Parts cost at the listed unit prices: about 119 USD for the main board and 21 USD for the handlebar board. Not included: the boards, assembly, fees for extended parts (101 and 26 different parts), U27, the NFC coil, shipping and customs.
+Parts cost at the listed unit prices: about 119 USD for the main board and 21 USD for the handlebar board. Not included: the boards, assembly, fees for extended parts (101 and 27 different parts), U27, the NFC coil, shipping and customs.
 
 ## Housing
 
