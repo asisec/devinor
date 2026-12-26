@@ -1,6 +1,6 @@
 # Manufacturing files
 
-Date: 2026-12-25. Made from the EasyEDA projects in `hardware/`. **Nothing has been ordered, manufactured or measured.** An order is placed only with the owner's approval.
+Date: 2026-12-26. Made from the EasyEDA projects in `hardware/`. **Nothing has been ordered, manufactured or measured.** An order is placed only with the owner's approval.
 
 | | Main board | Handlebar board |
 |---|---|---|
@@ -18,12 +18,27 @@ Date: 2026-12-25. Made from the EasyEDA projects in `hardware/`. **Nothing has b
 | Outer / inner copper | 1 oz / 1 oz | 1 oz / 0.5 oz |
 | Stackup | `JLC061611-2116` | `JLC04161H-7628` |
 | Surface | ENIG | ENIG |
-| Vias in the cooling pads | Filled and capped, if offered | Filled and capped, if offered |
+| Vias in the cooling pads | Epoxy filled and capped | Plugged (epoxy filling was not available for 4 layers on 26 December 2026) |
 | Assembly | Standard, top side | Standard, top side |
 
 - The stackup decides the impedance of the USB and antenna lines. `JLC061611-2116` has 0.109 mm between the top layer and inner 1 (dielectric constant 4.16): 88–101 Ω for the USB pairs and 52 Ω for the antenna lines (own calculation; it reads about 5 % low). If 0.5 oz inner copper is ordered, use `JLC06161H-3313` (0.0994 mm, 4.1): 85–97 Ω and 50 Ω. Do not use a stackup with 0.2 mm there.
 - The main board has 151 vias in 32 cooling and ground pads. They are covered on the bottom side. If they are not filled, some solder can flow into them.
 - Standard assembly is required: LSM6DSV32XTR and A7672E-FASE (main board) and LIS2DUX12TR (handlebar board) are not available for economic assembly.
+
+## Quote for the bare boards
+
+Read on the JLCPCB quote page on 26 December 2026, 5 boards each, ENIG, without assembly, parts, shipping and customs. JLCPCB recognised both Gerber files with the right size and layer count.
+
+| Board | Price |
+|---|---|
+| Main board, 1 oz inner copper, `JLC061611-2116` | 114.08 USD |
+| Main board, 0.5 oz inner copper, `JLC06161H-3313` (1.54 mm thick) | 63.00 USD |
+| Handlebar board | 25.20 USD |
+
+- Always select the stackup of the main board by hand. The default has 0.203 mm below the top layer, which gives the wrong impedance for the USB and antenna lines.
+- The simulations with track resistance used 0.5 oz inner copper and passed, so the cheaper option is acceptable for the first sample.
+- Standard assembly starts at 2 boards. JLCPCB adds edge rails to the handlebar board (78 × 70 mm during assembly).
+- The price of assembly and parts and the placement preview need a JLCPCB login and are still open.
 
 ## Before confirming an order
 

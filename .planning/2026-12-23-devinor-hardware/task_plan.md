@@ -53,7 +53,8 @@ Phase 5
 - [x] `ANT1` added to the parts list
 - [x] NFC coil chosen: TE Connectivity L000643-01 (0.9 µH), checked with `simulation/sim_nfc.py`
 - [x] Handlebar board: R17 and R18 changed to ERJPA3J2R2V (C445778, 333 mW, same size), notes on H3 and H4 corrected, parts list exported again
-- [ ] Price and part directions checked at JLCPCB (needs a login by the user)
+- [x] Gerber files accepted and bare boards priced at JLCPCB (`manufacturing/README.md`)
+- [ ] Assembly price and part directions checked at JLCPCB (needs a login by the user)
 - [ ] Order only with the user's approval
 - **Status:** in progress
 

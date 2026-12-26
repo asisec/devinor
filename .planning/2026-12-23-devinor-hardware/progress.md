@@ -50,3 +50,4 @@
 ## 2026-12-26
 
 - Handlebar board: R17 and R18 changed to ERJPA3J2R2V (333 mW). All NFC checks now pass. The notes on H3 (separate coil, 4.5 V rule) and H4 (4.5 V rule) were corrected. Checked: ERC 0, DRC 0, same connections, and every copper, mask, paste and silkscreen layer identical to the last export. Only the parts list changed.
+- JLCPCB quote page: both Gerber files accepted, bare boards priced. Assembly stopped at the login page. Nothing was added to a cart or ordered.
